@@ -17,7 +17,7 @@ def download_monthly(tickers,start):
     for offset in range(0,len(tickers),BATCH):
         batch=tickers[offset:offset+BATCH]
         try:
-            raw=yf.download(batch,start=start,auto_adjust=True,progress=False,threads=True,group_by="column",timeout=45)
+            raw=yf.download(batch,start=start,auto_adjust=True,progress=False,threads=False,group_by="column",timeout=45)
             if raw is None or raw.empty: failed.extend(batch); continue
             if isinstance(raw.columns,pd.MultiIndex):
                 px=raw["Close"] if "Close" in raw.columns.get_level_values(0) else None
