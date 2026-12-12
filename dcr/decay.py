@@ -91,9 +91,11 @@ def recovery_event(path):
 
 
 def dcr_group(category, name):
-    """Separate analytical universes; leveraged and commodities never enter equity cohorts."""
+    """Mutually exclusive groups; do not mix leveraged products or commodities with cash equities."""
     c=str(category or "").lower(); n=str(name or "").lower()
-    if "lever" in c or "short" in c or "leva" in c or any(x in n for x in [" 2x"," 3x"," 5x"," inverse"," bear "]): return "leveraged_short"
+    if "commodity" in c and "lever" in c: return "commodities_leveraged"
+    if "leveraged_short" in c or "short" in c or "inverse" in n or " bear " in n: return "leveraged_short"
+    if "leveraged_long" in c or ("lever" in c and "short" not in c): return "leveraged_long"
     if "commodity" in c or any(x in n for x in ["gold","silver","copper","oil","crude","natural gas","uranium","wheat","commodity","platinum"]): return "commodities"
     if "bond" in c: return "bonds"
     if "monetary" in c: return "monetary"
@@ -108,11 +110,12 @@ def dcr_group(category, name):
         if any(x in n for x in ["defence","defense","aerospace"]): return "thematic_defence_aerospace"
         if any(x in n for x in ["electric vehicle","battery","lithium"]): return "thematic_electric_mobility"
         return "thematic_other"
-    # Broad global equity and world factor indices must not be swept into geography
-    # merely because their names contain MSCI or FTSE.
+    # Broad global equity must not be swept into geography because its name contains MSCI/FTSE.
     if any(x in n for x in ["msci world","ftse all-world","ftse all world","msci acwi","global equity","all country world"]):
         return "global_equity"
-    # Distinguish country/region ETFs from sector funds despite broad source labels.
+    # Sector exposure is separated from country/region classifications.
+    if any(x in n for x in ["technology","financial","healthcare","health care","energy","industrial","consumer","utilities","real estate","materials","communication services"]):
+        return "sector"
     if any(x in n for x in ["china","india","japan","nikkei","europe","euro stoxx","stoxx 600","s&p 500","nasdaq 100","russell 2000","msci usa","united states","emerging markets","msci em"]):
         if "china" in n: return "geographic_china"
         if "india" in n: return "geographic_india"
@@ -121,7 +124,6 @@ def dcr_group(category, name):
         if any(x in n for x in ["usa","u.s.","s&p 500","nasdaq 100","russell 2000","msci usa","united states"]): return "geographic_usa"
         if any(x in n for x in ["emerging markets","msci em"]): return "geographic_emerging_markets"
         return "geographic_other"
-    if any(x in n for x in ["technology","financial","healthcare","health care","energy","industrial","consumer","utilities","real estate","materials","communication services"]): return "sector"
     if c=="geographic": return "geographic_other"
     if c in ("global","equity_global_sector","benchmark"): return "global_equity"
     return "equity_other"
