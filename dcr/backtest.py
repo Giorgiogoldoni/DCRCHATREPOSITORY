@@ -22,12 +22,12 @@ def metrics(r):
 
 def main():
     p=argparse.ArgumentParser()
-    p.add_argument("--period",choices=["quick","standard","full"],default="quick")
+    p.add_argument("--period",choices=["quick","standard","full","history"],default="quick")
     args=p.parse_args()
-    years={"quick":3,"standard":5,"full":20}[args.period]
+    years={"quick":1,"standard":3,"full":5,"history":20}[args.period]
     u=pd.read_csv(ROOT/"universe.csv").drop_duplicates("ticker")
     tickers=u.ticker.tolist()
-    start=(pd.Timestamp.today()-pd.DateOffset(years=years+2)).strftime("%Y-%m-%d") if args.period!="full" else "2005-01-01"
+    start=(pd.Timestamp.today()-pd.DateOffset(years=years+2)).strftime("%Y-%m-%d") if args.period!="history" else "2005-01-01"
     raw=yf.download(tickers,start=start,auto_adjust=True,progress=False,threads=True,group_by="column")
     if raw.empty: raise RuntimeError("Yahoo Finance non ha restituito prezzi.")
     if isinstance(raw.columns,pd.MultiIndex):
