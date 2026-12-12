@@ -1,6 +1,16 @@
 name: DCR Backtest
 on:
   workflow_dispatch:
+    inputs:
+      period:
+        description: "Periodo della simulazione"
+        required: true
+        default: quick
+        type: choice
+        options:
+          - quick
+          - standard
+          - full
   schedule:
     - cron: "30 20 1 * *"
 permissions:
@@ -11,7 +21,7 @@ concurrency:
 jobs:
   backtest:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -24,7 +34,9 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
       - name: Run DCR
-        run: python dcr/backtest.py
+        env:
+          PERIOD: ${{ github.event.inputs.period || 'quick' }}
+        run: python dcr/backtest.py --period "$PERIOD"
       - name: Commit results
         run: |
           git config user.name "github-actions[bot]"
