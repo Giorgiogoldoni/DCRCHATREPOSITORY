@@ -1,0 +1,44 @@
+ticker,name,category,ter
+ACWI,MSCI ACWI benchmark,benchmark,0.0032
+SWDA.L,iShares Core MSCI World,global,0.0020
+SWRD.L,SPDR MSCI World,global,0.0012
+VWRL.L,Vanguard FTSE All-World,global,0.0022
+VHVE.L,Vanguard FTSE Developed World,global,0.0012
+EIMI.L,iShares Core MSCI Emerging Markets,emerging,0.0018
+EMIM.L,iShares Core MSCI Emerging Markets,emerging,0.0018
+VFEM.L,Vanguard FTSE Emerging Markets,emerging,0.0022
+CSPX.L,iShares Core S&P 500,usa,0.0007
+VUSA.L,Vanguard S&P 500,usa,0.0007
+IUSA.L,iShares S&P 500,usa,0.0007
+CNDX.L,iShares Nasdaq 100,technology,0.0033
+EQQQ.L,Invesco Nasdaq 100,technology,0.0030
+IMEU.L,iShares Core MSCI Europe,europe,0.0012
+EXSA.DE,iShares STOXX Europe 600,europe,0.0020
+SJPA.L,iShares Core MSCI Japan,japan,0.0012
+IPXJ.L,iShares Core MSCI Pacific ex Japan,pacific,0.0020
+ICHN.L,iShares MSCI China,china,0.0028
+INRG.L,iShares Global Clean Energy,theme,0.0065
+IUIT.L,iShares S&P 500 Information Technology,technology,0.0015
+RBOT.L,iShares Automation and Robotics,theme,0.0040
+ECAR.L,iShares Electric Vehicles,theme,0.0040
+WCLD.L,WisdomTree Cloud Computing,theme,0.0040
+IUFS.L,iShares MSCI USA Financials,sector,0.0018
+IUSN.L,iShares MSCI World Small Cap,small_cap,0.0035
+IWMO.L,iShares Edge MSCI World Momentum,factor,0.0030
+IWVL.L,iShares Edge MSCI World Value,factor,0.0030
+IWFQ.L,iShares Edge MSCI World Quality,factor,0.0030
+IEAC.L,iShares Core Euro Corp Bond,bond,0.0009
+AGGH.L,iShares Global Aggregate Bond EUR Hedged,bond,0.0010
+IB01.L,iShares $ Treasury 0-1yr,bond_short,0.0007
+IBTS.L,iShares $ Treasury 1-3yr,bond_short,0.0007
+IBTM.L,iShares $ Treasury 7-10yr,bond,0.0007
+IEMB.L,iShares JP Morgan EM Bond,bond_em,0.0045
+IHYG.L,iShares Euro High Yield,bond_hy,0.0050
+XEON.DE,Xtrackers EUR Overnight Rate,monetary,0.0010
+CSH2.PA,Amundi Smart Overnight Return,monetary,0.0010
+ERNE.L,iShares Euro Ultrashort Bond,monetary,0.0009
+IGLN.L,iShares Physical Gold,gold,0.0012
+SGLN.L,Invesco Physical Gold,gold,0.0019
+PHAU.L,WisdomTree Physical Gold,gold,0.0039
+CRUD.L,WisdomTree WTI Crude Oil,commodity,0.0049
+AIGI.L,iShares Diversified Commodity Swap,commodity,0.0019
