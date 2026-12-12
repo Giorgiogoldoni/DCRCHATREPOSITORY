@@ -1,6 +1,6 @@
 from pathlib import Path
 from datetime import datetime, timezone
-import argparse, json
+import argparse, json, time
 import numpy as np
 import pandas as pd
 import yfinance as yf
@@ -8,6 +8,33 @@ import yfinance as yf
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/"dcr"
 COST_BPS=10
+
+
+BATCH=40
+
+def download_monthly(tickers,start):
+    frames=[]; failed=[]
+    for offset in range(0,len(tickers),BATCH):
+        batch=tickers[offset:offset+BATCH]
+        try:
+            raw=yf.download(batch,start=start,auto_adjust=True,progress=False,threads=True,group_by="column",timeout=45)
+            if raw is None or raw.empty: failed.extend(batch); continue
+            if isinstance(raw.columns,pd.MultiIndex):
+                px=raw["Close"] if "Close" in raw.columns.get_level_values(0) else None
+                if px is None: failed.extend(batch); continue
+            else:
+                px=raw[["Close"]].copy() if "Close" in raw else raw.to_frame()
+                if len(batch)==1: px.columns=[batch[0]]
+                else: failed.extend(batch); continue
+            frames.append(px)
+        except Exception as e:
+            print(f"Download batch {offset//BATCH+1}: {type(e).__name__}: {e}",flush=True); failed.extend(batch)
+        time.sleep(1.5)
+    if not frames: raise RuntimeError("Yahoo Finance non ha restituito prezzi in nessun batch")
+    px=pd.concat(frames,axis=1); px=px.loc[:,~px.columns.duplicated()].sort_index()
+    px=px.resample("ME").last().dropna(axis=1,how="all")
+    px=px[px.index.to_period("M")<pd.Timestamp.today().to_period("M")]
+    return px,sorted(set(failed))
 
 def metrics(r):
     r=r.dropna()
@@ -28,17 +55,8 @@ def main():
     u=pd.read_csv(ROOT/"universe.csv").drop_duplicates("ticker")
     tickers=u.ticker.tolist()
     start=(pd.Timestamp.today()-pd.DateOffset(years=years+2)).strftime("%Y-%m-%d") if args.period!="history" else "2005-01-01"
-    raw=yf.download(tickers,start=start,auto_adjust=True,progress=False,threads=True,group_by="column")
-    if raw.empty: raise RuntimeError("Yahoo Finance non ha restituito prezzi.")
-    if isinstance(raw.columns,pd.MultiIndex):
-        px=raw["Close"] if "Close" in raw.columns.get_level_values(0) else raw.xs(raw.columns.levels[0][0],axis=1,level=0)
-    else:
-        px=raw[["Close"]] if "Close" in raw else raw.to_frame()
-        px.columns=[tickers[0]]
-    px=px.sort_index().resample("ME").last().dropna(axis=1,how="all")
-    # Exclude current incomplete month, which resample labels at month-end.
-    current_month=pd.Timestamp.today().to_period("M")
-    px=px[px.index.to_period("M") < current_month]
+    px,download_failed=download_monthly(tickers,start)
+
     if "ACWI" not in px: raise RuntimeError("Benchmark ACWI non disponibile.")
     rets=px.pct_change()
     mom=px.shift(1).pct_change(11)
@@ -89,7 +107,7 @@ def main():
     result["ACWI|buy_hold"]={"metrics":metrics(bench),"latest_holdings":["ACWI"]}
     report={"model":"DCR v1.1","mode":args.period,"generated_at":datetime.now(timezone.utc).isoformat(),
       "requested_years":years,"data_start":str(px.index.min().date()),"data_end":str(last.date()),
-      "downloaded_tickers":list(px.columns),"missing_tickers":sorted(set(tickers)-set(px.columns)),
+      "downloaded_tickers":list(px.columns),"missing_tickers":sorted(set(tickers)-set(px.columns)),"download_failed_batches":download_failed,
       "assumptions":{"price":"Yahoo adjusted prices via auto_adjust","rebalance":"monthly",
       "execution":"next monthly close proxy, not next-session fill","transaction_cost_bps":COST_BPS,
       "TER":"annual TER from universe.csv, deducted monthly",
