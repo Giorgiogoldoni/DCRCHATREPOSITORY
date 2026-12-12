@@ -1,7 +1,7 @@
 {
   "model": "DCR v1.1",
   "mode": "quick",
-  "generated_at": "2026-12-12T00:20:56.870321+00:00",
+  "generated_at": "2026-12-12T00:23:31.981502+00:00",
   "requested_years": 1,
   "data_start": "2023-12-31",
   "data_end": "2026-11-30",
@@ -81,11 +81,11 @@
     "CONTRARIAN|top5|equal": {
       "metrics": {
         "months": 13,
-        "cagr": 0.1018329687791304,
-        "volatility": 0.12061562791254828,
+        "cagr": 0.10183296433725353,
+        "volatility": 0.12061563494876534,
         "max_drawdown": -0.06253672820934675,
-        "sharpe_rf0": 0.8617178541921543,
-        "total_return": 0.11077324392706256
+        "sharpe_rf0": 0.8617177769757233,
+        "total_return": 0.11077323907598435
       },
       "latest_holdings": [
         "IBTM.L",
@@ -149,11 +149,11 @@
     "CONTRARIAN|top5|inverse_vol": {
       "metrics": {
         "months": 13,
-        "cagr": 0.028425701249897406,
-        "volatility": 0.013298473419946581,
-        "max_drawdown": -0.0005421157478220362,
-        "sharpe_rf0": 2.1162497857505196,
-        "total_return": 0.030830670286950967
+        "cagr": 0.02842602121390514,
+        "volatility": 0.013298449884688238,
+        "max_drawdown": -0.0005421157478221472,
+        "sharpe_rf0": 2.116276959424825,
+        "total_return": 0.03083101772521779
       },
       "latest_holdings": [
         "IBTM.L",
@@ -200,11 +200,11 @@
     "MOMENTUM|top10|equal": {
       "metrics": {
         "months": 13,
-        "cagr": 0.05561132803214952,
-        "volatility": 0.21033314298951836,
-        "max_drawdown": -0.12906007620896065,
-        "sharpe_rf0": 0.3548780959367586,
-        "total_return": 0.06038289193205615
+        "cagr": 0.05561133532133433,
+        "volatility": 0.21033313990384264,
+        "max_drawdown": -0.12906007620896087,
+        "sharpe_rf0": 0.3548781310502593,
+        "total_return": 0.0603828998643674
       },
       "latest_holdings": [
         "CRUD.L",
@@ -222,11 +222,11 @@
     "CONTRARIAN|top10|equal": {
       "metrics": {
         "months": 13,
-        "cagr": 0.054985867199308425,
-        "volatility": 0.06793193331795716,
-        "max_drawdown": -0.04670879877186562,
-        "sharpe_rf0": 0.8209799342114769,
-        "total_return": 0.0597022633678832
+        "cagr": 0.054985866473143075,
+        "volatility": 0.0679319341378165,
+        "max_drawdown": -0.046708798771865734,
+        "sharpe_rf0": 0.8209799149877611,
+        "total_return": 0.05970226257768729
       },
       "latest_holdings": [
         "IBTM.L",
@@ -244,11 +244,11 @@
     "DYNAMIC|top10|equal": {
       "metrics": {
         "months": 13,
-        "cagr": 0.05561132803214952,
-        "volatility": 0.21033314298951836,
-        "max_drawdown": -0.12906007620896065,
-        "sharpe_rf0": 0.3548780959367586,
-        "total_return": 0.06038289193205615
+        "cagr": 0.05561133532133433,
+        "volatility": 0.21033313990384264,
+        "max_drawdown": -0.12906007620896087,
+        "sharpe_rf0": 0.3548781310502593,
+        "total_return": 0.0603828998643674
       },
       "latest_holdings": [
         "CRUD.L",
@@ -266,11 +266,11 @@
     "DYNAMIC PLUS|top10|equal": {
       "metrics": {
         "months": 13,
-        "cagr": 0.05124712387895802,
-        "volatility": 0.2286264977634463,
-        "max_drawdown": -0.14118747223197203,
-        "sharpe_rf0": 0.3234862228865918,
-        "total_return": 0.05563445230044839
+        "cagr": 0.051247117728328906,
+        "volatility": 0.22862648708777453,
+        "max_drawdown": -0.1411874722319717,
+        "sharpe_rf0": 0.3234862023610916,
+        "total_return": 0.055634445609458405
       },
       "latest_holdings": [
         "CRUD.L",
@@ -288,11 +288,11 @@
     "MOMENTUM|top10|inverse_vol": {
       "metrics": {
         "months": 13,
-        "cagr": 0.05124712387895802,
-        "volatility": 0.2286264977634463,
-        "max_drawdown": -0.14118747223197203,
-        "sharpe_rf0": 0.3234862228865918,
-        "total_return": 0.05563445230044839
+        "cagr": 0.051247117728328906,
+        "volatility": 0.22862648708777453,
+        "max_drawdown": -0.1411874722319717,
+        "sharpe_rf0": 0.3234862023610916,
+        "total_return": 0.055634445609458405
       },
       "latest_holdings": [
         "CRUD.L",
@@ -310,11 +310,11 @@
     "CONTRARIAN|top10|inverse_vol": {
       "metrics": {
         "months": 13,
-        "cagr": 0.016198500168574048,
-        "volatility": 0.003600513662669109,
-        "max_drawdown": -0.0010227902729160743,
-        "sharpe_rf0": 4.467541496412708,
-        "total_return": 0.017560161067329272
+        "cagr": 0.016198589245879802,
+        "volatility": 0.0036004906843515737,
+        "max_drawdown": -0.0010227390249479829,
+        "sharpe_rf0": 4.467594365534021,
+        "total_return": 0.017560257697050607
       },
       "latest_holdings": [
         "IBTM.L",
@@ -332,11 +332,11 @@
     "DYNAMIC|top10|inverse_vol": {
       "metrics": {
         "months": 13,
-        "cagr": 0.05124712387895802,
-        "volatility": 0.2286264977634463,
-        "max_drawdown": -0.14118747223197203,
-        "sharpe_rf0": 0.3234862228865918,
-        "total_return": 0.05563445230044839
+        "cagr": 0.051247117728328906,
+        "volatility": 0.22862648708777453,
+        "max_drawdown": -0.1411874722319717,
+        "sharpe_rf0": 0.3234862023610916,
+        "total_return": 0.055634445609458405
       },
       "latest_holdings": [
         "CRUD.L",
@@ -354,11 +354,11 @@
     "DYNAMIC PLUS|top10|inverse_vol": {
       "metrics": {
         "months": 13,
-        "cagr": 0.05124712387895802,
-        "volatility": 0.2286264977634463,
-        "max_drawdown": -0.14118747223197203,
-        "sharpe_rf0": 0.3234862228865918,
-        "total_return": 0.05563445230044839
+        "cagr": 0.051247117728328906,
+        "volatility": 0.22862648708777453,
+        "max_drawdown": -0.1411874722319717,
+        "sharpe_rf0": 0.3234862023610916,
+        "total_return": 0.055634445609458405
       },
       "latest_holdings": [
         "CRUD.L",
@@ -376,11 +376,11 @@
     "MOMENTUM|top15|equal": {
       "metrics": {
         "months": 13,
-        "cagr": 0.07097126439956347,
-        "volatility": 0.20480131636572269,
-        "max_drawdown": -0.10625918188419625,
-        "sharpe_rf0": 0.42889016825013665,
-        "total_return": 0.07710812798350952
+        "cagr": 0.07097125497611079,
+        "volatility": 0.204801311364919,
+        "max_drawdown": -0.10625918188419636,
+        "sharpe_rf0": 0.4288901309542326,
+        "total_return": 0.07710811771627113
       },
       "latest_holdings": [
         "CRUD.L",
@@ -403,11 +403,11 @@
     "CONTRARIAN|top15|equal": {
       "metrics": {
         "months": 13,
-        "cagr": 0.11333693505428322,
-        "volatility": 0.07696134096687388,
+        "cagr": 0.11333689977394701,
+        "volatility": 0.07696134096158845,
         "max_drawdown": -0.04895825851183,
-        "sharpe_rf0": 1.4364277505362617,
-        "total_return": 0.12334244414352491
+        "sharpe_rf0": 1.43642733500978,
+        "total_return": 0.12334240557967613
       },
       "latest_holdings": [
         "IBTM.L",
@@ -430,11 +430,11 @@
     "DYNAMIC|top15|equal": {
       "metrics": {
         "months": 13,
-        "cagr": 0.07097126439956347,
-        "volatility": 0.20480131636572269,
-        "max_drawdown": -0.10625918188419625,
-        "sharpe_rf0": 0.42889016825013665,
-        "total_return": 0.07710812798350952
+        "cagr": 0.07097125497611079,
+        "volatility": 0.204801311364919,
+        "max_drawdown": -0.10625918188419636,
+        "sharpe_rf0": 0.4288901309542326,
+        "total_return": 0.07710811771627113
       },
       "latest_holdings": [
         "CRUD.L",
@@ -457,11 +457,11 @@
     "DYNAMIC PLUS|top15|equal": {
       "metrics": {
         "months": 13,
-        "cagr": 0.06697145519747849,
-        "volatility": 0.2174153170476183,
-        "max_drawdown": -0.11575150259433431,
-        "sharpe_rf0": 0.3969522154864616,
-        "total_return": 0.0727508506669361
+        "cagr": 0.066971422690284,
+        "volatility": 0.21741531103593054,
+        "max_drawdown": -0.11575151079971768,
+        "sharpe_rf0": 0.39695208045136343,
+        "total_return": 0.07275081526005578
       },
       "latest_holdings": [
         "CRUD.L",
@@ -484,11 +484,11 @@
     "MOMENTUM|top15|inverse_vol": {
       "metrics": {
         "months": 13,
-        "cagr": 0.06697145519747849,
-        "volatility": 0.2174153170476183,
-        "max_drawdown": -0.11575150259433431,
-        "sharpe_rf0": 0.3969522154864616,
-        "total_return": 0.0727508506669361
+        "cagr": 0.066971422690284,
+        "volatility": 0.21741531103593054,
+        "max_drawdown": -0.11575151079971768,
+        "sharpe_rf0": 0.39695208045136343,
+        "total_return": 0.07275081526005578
       },
       "latest_holdings": [
         "CRUD.L",
@@ -511,11 +511,11 @@
     "CONTRARIAN|top15|inverse_vol": {
       "metrics": {
         "months": 13,
-        "cagr": 0.015529614021060345,
-        "volatility": 0.00648186542701389,
-        "max_drawdown": -0.004219304786185707,
-        "sharpe_rf0": 2.3819645933889935,
-        "total_return": 0.016834583344193854
+        "cagr": 0.01552942189344364,
+        "volatility": 0.006481978813703637,
+        "max_drawdown": -0.004219460615578874,
+        "sharpe_rf0": 2.38189380728512,
+        "total_return": 0.01683437493848361
       },
       "latest_holdings": [
         "IBTM.L",
@@ -538,11 +538,11 @@
     "DYNAMIC|top15|inverse_vol": {
       "metrics": {
         "months": 13,
-        "cagr": 0.06697145519747849,
-        "volatility": 0.2174153170476183,
-        "max_drawdown": -0.11575150259433431,
-        "sharpe_rf0": 0.3969522154864616,
-        "total_return": 0.0727508506669361
+        "cagr": 0.066971422690284,
+        "volatility": 0.21741531103593054,
+        "max_drawdown": -0.11575151079971768,
+        "sharpe_rf0": 0.39695208045136343,
+        "total_return": 0.07275081526005578
       },
       "latest_holdings": [
         "CRUD.L",
@@ -565,11 +565,11 @@
     "DYNAMIC PLUS|top15|inverse_vol": {
       "metrics": {
         "months": 13,
-        "cagr": 0.06697145519747849,
-        "volatility": 0.2174153170476183,
-        "max_drawdown": -0.11575150259433431,
-        "sharpe_rf0": 0.3969522154864616,
-        "total_return": 0.0727508506669361
+        "cagr": 0.066971422690284,
+        "volatility": 0.21741531103593054,
+        "max_drawdown": -0.11575151079971768,
+        "sharpe_rf0": 0.39695208045136343,
+        "total_return": 0.07275081526005578
       },
       "latest_holdings": [
         "CRUD.L",
