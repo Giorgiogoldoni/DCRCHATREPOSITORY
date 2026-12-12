@@ -1,10 +1,10 @@
 {
   "model": "DCR v1.1",
   "mode": "quick",
-  "generated_at": "2026-12-12T00:20:24.626865+00:00",
+  "generated_at": "2026-12-12T00:20:56.870321+00:00",
   "requested_years": 1,
   "data_start": "2023-12-31",
-  "data_end": "2026-12-31",
+  "data_end": "2026-11-30",
   "downloaded_tickers": [
     "ACWI",
     "AIGI.L",
@@ -64,533 +64,539 @@
     "MOMENTUM|top5|equal": {
       "metrics": {
         "months": 13,
-        "cagr": -0.02098791242867659,
-        "volatility": 0.22719583394684678,
-        "max_drawdown": -0.17436122010630561,
-        "sharpe_rf0": 0.01135606445133756,
-        "total_return": -0.022716892980898407
+        "cagr": 0.007647825788960949,
+        "volatility": 0.2262941785728062,
+        "max_drawdown": -0.15702144205570034,
+        "sharpe_rf0": 0.1381333107744829,
+        "total_return": 0.008287778596918427
       },
       "latest_holdings": [
         "CRUD.L",
         "IWVL.L",
-        "WCLD.L",
+        "ECAR.L",
         "RBOT.L",
-        "ECAR.L"
+        "IWMO.L"
       ]
     },
     "CONTRARIAN|top5|equal": {
       "metrics": {
         "months": 13,
-        "cagr": 0.10410392860643469,
-        "volatility": 0.12037023504305719,
-        "max_drawdown": -0.06253672820934697,
-        "sharpe_rf0": 0.8805015948114442,
-        "total_return": 0.11325362538563621
+        "cagr": 0.1018329687791304,
+        "volatility": 0.12061562791254828,
+        "max_drawdown": -0.06253672820934675,
+        "sharpe_rf0": 0.8617178541921543,
+        "total_return": 0.11077324392706256
       },
       "latest_holdings": [
         "IBTM.L",
+        "IEMB.L",
         "IEAC.L",
-        "IHYG.L",
         "IBTS.L",
-        "VFEM.L"
+        "XEON.DE"
       ]
     },
     "DYNAMIC|top5|equal": {
       "metrics": {
         "months": 13,
-        "cagr": -0.006023033101667852,
-        "volatility": 0.22624419779951,
-        "max_drawdown": -0.16068038561358344,
-        "sharpe_rf0": 0.07761884917852141,
-        "total_return": -0.006523312004259818
+        "cagr": 0.007647825788960949,
+        "volatility": 0.2262941785728062,
+        "max_drawdown": -0.15702144205570034,
+        "sharpe_rf0": 0.1381333107744829,
+        "total_return": 0.008287778596918427
       },
       "latest_holdings": [
-        "IBTM.L",
-        "IEAC.L",
-        "IHYG.L",
-        "IBTS.L",
-        "VFEM.L"
+        "CRUD.L",
+        "IWVL.L",
+        "ECAR.L",
+        "RBOT.L",
+        "IWMO.L"
       ]
     },
     "DYNAMIC PLUS|top5|equal": {
       "metrics": {
         "months": 13,
-        "cagr": -0.0031458028102129276,
-        "volatility": 0.2280211095547027,
-        "max_drawdown": -0.15491858747376652,
-        "sharpe_rf0": 0.09104110511267234,
-        "total_return": -0.0034075059165308286
+        "cagr": -0.02492590069736278,
+        "volatility": 0.22928717765074888,
+        "max_drawdown": -0.15491858747376674,
+        "sharpe_rf0": -0.00470357438850507,
+        "total_return": -0.026974798088336804
       },
       "latest_holdings": [
-        "IBTM.L",
-        "IEAC.L",
-        "IHYG.L",
-        "IBTS.L",
-        "VFEM.L"
+        "CRUD.L",
+        "IWVL.L",
+        "ECAR.L",
+        "RBOT.L",
+        "IWMO.L"
       ]
     },
     "MOMENTUM|top5|inverse_vol": {
       "metrics": {
         "months": 13,
-        "cagr": -0.02120239175077665,
-        "volatility": 0.2289300241391274,
-        "max_drawdown": -0.17132924486778267,
-        "sharpe_rf0": 0.011601706386258239,
-        "total_return": -0.022948833117059753
+        "cagr": -0.02492590069736278,
+        "volatility": 0.22928717765074888,
+        "max_drawdown": -0.15491858747376674,
+        "sharpe_rf0": -0.00470357438850507,
+        "total_return": -0.026974798088336804
       },
       "latest_holdings": [
         "CRUD.L",
         "IWVL.L",
-        "WCLD.L",
+        "ECAR.L",
         "RBOT.L",
-        "ECAR.L"
+        "IWMO.L"
       ]
     },
     "CONTRARIAN|top5|inverse_vol": {
       "metrics": {
         "months": 13,
-        "cagr": 0.02800555583559361,
-        "volatility": 0.013322698447980941,
-        "max_drawdown": -0.0005421153924066724,
-        "sharpe_rf0": 2.0816819768795245,
-        "total_return": 0.030374456137742145
+        "cagr": 0.028425701249897406,
+        "volatility": 0.013298473419946581,
+        "max_drawdown": -0.0005421157478220362,
+        "sharpe_rf0": 2.1162497857505196,
+        "total_return": 0.030830670286950967
       },
       "latest_holdings": [
         "IBTM.L",
+        "IEMB.L",
         "IEAC.L",
-        "IHYG.L",
         "IBTS.L",
-        "VFEM.L"
+        "XEON.DE"
       ]
     },
     "DYNAMIC|top5|inverse_vol": {
       "metrics": {
         "months": 13,
-        "cagr": -0.0031458028102129276,
-        "volatility": 0.2280211095547027,
-        "max_drawdown": -0.15491858747376652,
-        "sharpe_rf0": 0.09104110511267234,
-        "total_return": -0.0034075059165308286
+        "cagr": -0.02492590069736278,
+        "volatility": 0.22928717765074888,
+        "max_drawdown": -0.15491858747376674,
+        "sharpe_rf0": -0.00470357438850507,
+        "total_return": -0.026974798088336804
       },
       "latest_holdings": [
-        "IBTM.L",
-        "IEAC.L",
-        "IHYG.L",
-        "IBTS.L",
-        "VFEM.L"
+        "CRUD.L",
+        "IWVL.L",
+        "ECAR.L",
+        "RBOT.L",
+        "IWMO.L"
       ]
     },
     "DYNAMIC PLUS|top5|inverse_vol": {
       "metrics": {
         "months": 13,
-        "cagr": -0.0031458028102129276,
-        "volatility": 0.2280211095547027,
-        "max_drawdown": -0.15491858747376652,
-        "sharpe_rf0": 0.09104110511267234,
-        "total_return": -0.0034075059165308286
+        "cagr": -0.02492590069736278,
+        "volatility": 0.22928717765074888,
+        "max_drawdown": -0.15491858747376674,
+        "sharpe_rf0": -0.00470357438850507,
+        "total_return": -0.026974798088336804
       },
       "latest_holdings": [
-        "IBTM.L",
-        "IEAC.L",
-        "IHYG.L",
-        "IBTS.L",
-        "VFEM.L"
+        "CRUD.L",
+        "IWVL.L",
+        "ECAR.L",
+        "RBOT.L",
+        "IWMO.L"
       ]
     },
     "MOMENTUM|top10|equal": {
       "metrics": {
         "months": 13,
-        "cagr": 0.035224425379458024,
-        "volatility": 0.21146360492017605,
-        "max_drawdown": -0.14360732135792642,
-        "sharpe_rf0": 0.2613098431791834,
-        "total_return": 0.03821520786584731
+        "cagr": 0.05561132803214952,
+        "volatility": 0.21033314298951836,
+        "max_drawdown": -0.12906007620896065,
+        "sharpe_rf0": 0.3548780959367586,
+        "total_return": 0.06038289193205615
       },
       "latest_holdings": [
         "CRUD.L",
         "IWVL.L",
-        "WCLD.L",
-        "RBOT.L",
         "ECAR.L",
+        "RBOT.L",
+        "IWMO.L",
         "IUIT.L",
+        "EIMI.L",
         "SJPA.L",
-        "EXSA.DE",
-        "AIGI.L",
-        "IPXJ.L"
+        "EMIM.L",
+        "CNDX.L"
       ]
     },
     "CONTRARIAN|top10|equal": {
       "metrics": {
         "months": 13,
-        "cagr": 0.057159470251722855,
-        "volatility": 0.06749904798954813,
-        "max_drawdown": -0.048903784400272765,
-        "sharpe_rf0": 0.8564787745802981,
-        "total_return": 0.06206772996262977
+        "cagr": 0.054985867199308425,
+        "volatility": 0.06793193331795716,
+        "max_drawdown": -0.04670879877186562,
+        "sharpe_rf0": 0.8209799342114769,
+        "total_return": 0.0597022633678832
       },
       "latest_holdings": [
         "IBTM.L",
+        "IEMB.L",
         "IEAC.L",
-        "IHYG.L",
         "IBTS.L",
-        "VFEM.L",
         "XEON.DE",
         "ERNE.L",
         "CSH2.PA",
         "IB01.L",
-        "EMIM.L"
+        "IUFS.L",
+        "IPXJ.L"
       ]
     },
     "DYNAMIC|top10|equal": {
       "metrics": {
         "months": 13,
-        "cagr": 0.04655849830351544,
-        "volatility": 0.21058321249044057,
-        "max_drawdown": -0.13344520979436902,
-        "sharpe_rf0": 0.31354810197942384,
-        "total_return": 0.05053485869009755
+        "cagr": 0.05561132803214952,
+        "volatility": 0.21033314298951836,
+        "max_drawdown": -0.12906007620896065,
+        "sharpe_rf0": 0.3548780959367586,
+        "total_return": 0.06038289193205615
       },
       "latest_holdings": [
-        "IBTM.L",
-        "IEAC.L",
-        "IHYG.L",
-        "IBTS.L",
-        "VFEM.L",
-        "XEON.DE",
-        "ERNE.L",
-        "CSH2.PA",
-        "IB01.L",
-        "EMIM.L"
+        "CRUD.L",
+        "IWVL.L",
+        "ECAR.L",
+        "RBOT.L",
+        "IWMO.L",
+        "IUIT.L",
+        "EIMI.L",
+        "SJPA.L",
+        "EMIM.L",
+        "CNDX.L"
       ]
     },
     "DYNAMIC PLUS|top10|equal": {
       "metrics": {
         "months": 13,
-        "cagr": 0.05771032218756722,
-        "volatility": 0.2283398562664648,
-        "max_drawdown": -0.1422862597923723,
-        "sharpe_rf0": 0.35064083733928686,
-        "total_return": 0.06266726990580174
+        "cagr": 0.05124712387895802,
+        "volatility": 0.2286264977634463,
+        "max_drawdown": -0.14118747223197203,
+        "sharpe_rf0": 0.3234862228865918,
+        "total_return": 0.05563445230044839
       },
       "latest_holdings": [
-        "IBTM.L",
-        "IEAC.L",
-        "IHYG.L",
-        "IBTS.L",
-        "VFEM.L",
-        "XEON.DE",
-        "ERNE.L",
-        "CSH2.PA",
-        "IB01.L",
-        "EMIM.L"
+        "CRUD.L",
+        "IWVL.L",
+        "ECAR.L",
+        "RBOT.L",
+        "IWMO.L",
+        "IUIT.L",
+        "EIMI.L",
+        "SJPA.L",
+        "EMIM.L",
+        "CNDX.L"
       ]
     },
     "MOMENTUM|top10|inverse_vol": {
       "metrics": {
         "months": 13,
-        "cagr": 0.0464324259831046,
-        "volatility": 0.2290091940399067,
-        "max_drawdown": -0.1521893834914373,
-        "sharpe_rf0": 0.30313678253165716,
-        "total_return": 0.050397762106757504
+        "cagr": 0.05124712387895802,
+        "volatility": 0.2286264977634463,
+        "max_drawdown": -0.14118747223197203,
+        "sharpe_rf0": 0.3234862228865918,
+        "total_return": 0.05563445230044839
       },
       "latest_holdings": [
         "CRUD.L",
         "IWVL.L",
-        "WCLD.L",
-        "RBOT.L",
         "ECAR.L",
+        "RBOT.L",
+        "IWMO.L",
         "IUIT.L",
+        "EIMI.L",
         "SJPA.L",
-        "EXSA.DE",
-        "AIGI.L",
-        "IPXJ.L"
+        "EMIM.L",
+        "CNDX.L"
       ]
     },
     "CONTRARIAN|top10|inverse_vol": {
       "metrics": {
         "months": 13,
-        "cagr": 0.015569559846331016,
-        "volatility": 0.003357839125682121,
-        "max_drawdown": -0.001022747031774629,
-        "sharpe_rf0": 4.605564894068094,
-        "total_return": 0.016877913667756816
+        "cagr": 0.016198500168574048,
+        "volatility": 0.003600513662669109,
+        "max_drawdown": -0.0010227902729160743,
+        "sharpe_rf0": 4.467541496412708,
+        "total_return": 0.017560161067329272
       },
       "latest_holdings": [
         "IBTM.L",
+        "IEMB.L",
         "IEAC.L",
-        "IHYG.L",
         "IBTS.L",
-        "VFEM.L",
         "XEON.DE",
         "ERNE.L",
         "CSH2.PA",
         "IB01.L",
-        "EMIM.L"
+        "IUFS.L",
+        "IPXJ.L"
       ]
     },
     "DYNAMIC|top10|inverse_vol": {
       "metrics": {
         "months": 13,
-        "cagr": 0.057757926608748456,
-        "volatility": 0.22833816532349563,
-        "max_drawdown": -0.14224443961847832,
-        "sharpe_rf0": 0.35084028916770116,
-        "total_return": 0.06271908314830399
+        "cagr": 0.05124712387895802,
+        "volatility": 0.2286264977634463,
+        "max_drawdown": -0.14118747223197203,
+        "sharpe_rf0": 0.3234862228865918,
+        "total_return": 0.05563445230044839
       },
       "latest_holdings": [
-        "IBTM.L",
-        "IEAC.L",
-        "IHYG.L",
-        "IBTS.L",
-        "VFEM.L",
-        "XEON.DE",
-        "ERNE.L",
-        "CSH2.PA",
-        "IB01.L",
-        "EMIM.L"
+        "CRUD.L",
+        "IWVL.L",
+        "ECAR.L",
+        "RBOT.L",
+        "IWMO.L",
+        "IUIT.L",
+        "EIMI.L",
+        "SJPA.L",
+        "EMIM.L",
+        "CNDX.L"
       ]
     },
     "DYNAMIC PLUS|top10|inverse_vol": {
       "metrics": {
         "months": 13,
-        "cagr": 0.05771032218756722,
-        "volatility": 0.2283398562664648,
-        "max_drawdown": -0.1422862597923723,
-        "sharpe_rf0": 0.35064083733928686,
-        "total_return": 0.06266726990580174
+        "cagr": 0.05124712387895802,
+        "volatility": 0.2286264977634463,
+        "max_drawdown": -0.14118747223197203,
+        "sharpe_rf0": 0.3234862228865918,
+        "total_return": 0.05563445230044839
       },
       "latest_holdings": [
-        "IBTM.L",
-        "IEAC.L",
-        "IHYG.L",
-        "IBTS.L",
-        "VFEM.L",
-        "XEON.DE",
-        "ERNE.L",
-        "CSH2.PA",
-        "IB01.L",
-        "EMIM.L"
+        "CRUD.L",
+        "IWVL.L",
+        "ECAR.L",
+        "RBOT.L",
+        "IWMO.L",
+        "IUIT.L",
+        "EIMI.L",
+        "SJPA.L",
+        "EMIM.L",
+        "CNDX.L"
       ]
     },
     "MOMENTUM|top15|equal": {
       "metrics": {
         "months": 13,
-        "cagr": 0.05733507903459256,
-        "volatility": 0.2059078772656125,
-        "max_drawdown": -0.12149277630611643,
-        "sharpe_rf0": 0.364959930754291,
-        "total_return": 0.062258857407375245
+        "cagr": 0.07097126439956347,
+        "volatility": 0.20480131636572269,
+        "max_drawdown": -0.10625918188419625,
+        "sharpe_rf0": 0.42889016825013665,
+        "total_return": 0.07710812798350952
       },
       "latest_holdings": [
         "CRUD.L",
         "IWVL.L",
-        "WCLD.L",
-        "RBOT.L",
         "ECAR.L",
-        "IUIT.L",
-        "SJPA.L",
-        "EXSA.DE",
-        "AIGI.L",
-        "IPXJ.L",
+        "RBOT.L",
         "IWMO.L",
-        "VHVE.L",
+        "IUIT.L",
         "EIMI.L",
-        "IWFQ.L",
-        "CNDX.L"
+        "SJPA.L",
+        "EMIM.L",
+        "CNDX.L",
+        "AIGI.L",
+        "EQQQ.L",
+        "WCLD.L",
+        "VHVE.L",
+        "SWRD.L"
       ]
     },
     "CONTRARIAN|top15|equal": {
       "metrics": {
         "months": 13,
-        "cagr": 0.09078466978507116,
-        "volatility": 0.08310677565921781,
-        "max_drawdown": -0.059531979649226296,
-        "sharpe_rf0": 1.0874594106836373,
-        "total_return": 0.09871219367364858
+        "cagr": 0.11333693505428322,
+        "volatility": 0.07696134096687388,
+        "max_drawdown": -0.04895825851183,
+        "sharpe_rf0": 1.4364277505362617,
+        "total_return": 0.12334244414352491
       },
       "latest_holdings": [
         "IBTM.L",
+        "IEMB.L",
         "IEAC.L",
-        "IHYG.L",
         "IBTS.L",
-        "VFEM.L",
         "XEON.DE",
         "ERNE.L",
         "CSH2.PA",
         "IB01.L",
-        "EMIM.L",
-        "IUSA.L",
-        "IWFQ.L",
         "IUFS.L",
-        "CRUD.L"
+        "IPXJ.L",
+        "IUSA.L",
+        "SWRD.L",
+        "CSPX.L",
+        "SWDA.L",
+        "VUSA.L"
       ]
     },
     "DYNAMIC|top15|equal": {
       "metrics": {
         "months": 13,
-        "cagr": 0.048106536154586044,
-        "volatility": 0.20714927655223445,
-        "max_drawdown": -0.12979643603808,
-        "sharpe_rf0": 0.3213716556639864,
-        "total_return": 0.05221837525620199
+        "cagr": 0.07097126439956347,
+        "volatility": 0.20480131636572269,
+        "max_drawdown": -0.10625918188419625,
+        "sharpe_rf0": 0.42889016825013665,
+        "total_return": 0.07710812798350952
       },
       "latest_holdings": [
-        "IBTM.L",
-        "IEAC.L",
-        "IHYG.L",
-        "IBTS.L",
-        "VFEM.L",
-        "XEON.DE",
-        "ERNE.L",
-        "CSH2.PA",
-        "IB01.L",
+        "CRUD.L",
+        "IWVL.L",
+        "ECAR.L",
+        "RBOT.L",
+        "IWMO.L",
+        "IUIT.L",
+        "EIMI.L",
+        "SJPA.L",
         "EMIM.L",
-        "IUSA.L",
-        "IWFQ.L",
-        "IUFS.L",
-        "CRUD.L"
+        "CNDX.L",
+        "AIGI.L",
+        "EQQQ.L",
+        "WCLD.L",
+        "VHVE.L",
+        "SWRD.L"
       ]
     },
     "DYNAMIC PLUS|top15|equal": {
       "metrics": {
         "months": 13,
-        "cagr": 0.0725682445211453,
-        "volatility": 0.21715317855171978,
-        "max_drawdown": -0.11700957688601521,
-        "sharpe_rf0": 0.4214587948238322,
-        "total_return": 0.07884821141394527
+        "cagr": 0.06697145519747849,
+        "volatility": 0.2174153170476183,
+        "max_drawdown": -0.11575150259433431,
+        "sharpe_rf0": 0.3969522154864616,
+        "total_return": 0.0727508506669361
       },
       "latest_holdings": [
-        "IBTM.L",
-        "IEAC.L",
-        "IHYG.L",
-        "IBTS.L",
-        "VFEM.L",
-        "XEON.DE",
-        "ERNE.L",
-        "CSH2.PA",
-        "IB01.L",
+        "CRUD.L",
+        "IWVL.L",
+        "ECAR.L",
+        "RBOT.L",
+        "IWMO.L",
+        "IUIT.L",
+        "EIMI.L",
+        "SJPA.L",
         "EMIM.L",
-        "IUSA.L",
-        "IWFQ.L",
-        "IUFS.L",
-        "CRUD.L"
+        "CNDX.L",
+        "AIGI.L",
+        "EQQQ.L",
+        "WCLD.L",
+        "VHVE.L",
+        "SWRD.L"
       ]
     },
     "MOMENTUM|top15|inverse_vol": {
       "metrics": {
         "months": 13,
-        "cagr": 0.05754670297480868,
-        "volatility": 0.21826862953757625,
-        "max_drawdown": -0.13039872879490888,
-        "sharpe_rf0": 0.35526878624532504,
-        "total_return": 0.06248918620694721
+        "cagr": 0.06697145519747849,
+        "volatility": 0.2174153170476183,
+        "max_drawdown": -0.11575150259433431,
+        "sharpe_rf0": 0.3969522154864616,
+        "total_return": 0.0727508506669361
       },
       "latest_holdings": [
         "CRUD.L",
         "IWVL.L",
-        "WCLD.L",
-        "RBOT.L",
         "ECAR.L",
-        "IUIT.L",
-        "SJPA.L",
-        "EXSA.DE",
-        "AIGI.L",
-        "IPXJ.L",
+        "RBOT.L",
         "IWMO.L",
-        "VHVE.L",
+        "IUIT.L",
         "EIMI.L",
-        "IWFQ.L",
-        "CNDX.L"
+        "SJPA.L",
+        "EMIM.L",
+        "CNDX.L",
+        "AIGI.L",
+        "EQQQ.L",
+        "WCLD.L",
+        "VHVE.L",
+        "SWRD.L"
       ]
     },
     "CONTRARIAN|top15|inverse_vol": {
       "metrics": {
         "months": 13,
-        "cagr": 0.014544485022235154,
-        "volatility": 0.006347922642985557,
-        "max_drawdown": -0.004219256844696373,
-        "sharpe_rf0": 2.2790193683680604,
-        "total_return": 0.01576603207069982
+        "cagr": 0.015529614021060345,
+        "volatility": 0.00648186542701389,
+        "max_drawdown": -0.004219304786185707,
+        "sharpe_rf0": 2.3819645933889935,
+        "total_return": 0.016834583344193854
       },
       "latest_holdings": [
         "IBTM.L",
+        "IEMB.L",
         "IEAC.L",
-        "IHYG.L",
         "IBTS.L",
-        "VFEM.L",
         "XEON.DE",
         "ERNE.L",
         "CSH2.PA",
         "IB01.L",
-        "EMIM.L",
-        "IUSA.L",
-        "IWFQ.L",
         "IUFS.L",
-        "CRUD.L"
+        "IPXJ.L",
+        "IUSA.L",
+        "SWRD.L",
+        "CSPX.L",
+        "SWDA.L",
+        "VUSA.L"
       ]
     },
     "DYNAMIC|top15|inverse_vol": {
       "metrics": {
         "months": 13,
-        "cagr": 0.07247441196449422,
-        "volatility": 0.217157141490924,
-        "max_drawdown": -0.11709326140639476,
-        "sharpe_rf0": 0.42104881786294335,
-        "total_return": 0.07874596467063855
+        "cagr": 0.06697145519747849,
+        "volatility": 0.2174153170476183,
+        "max_drawdown": -0.11575150259433431,
+        "sharpe_rf0": 0.3969522154864616,
+        "total_return": 0.0727508506669361
       },
       "latest_holdings": [
-        "IBTM.L",
-        "IEAC.L",
-        "IHYG.L",
-        "IBTS.L",
-        "VFEM.L",
-        "XEON.DE",
-        "ERNE.L",
-        "CSH2.PA",
-        "IB01.L",
+        "CRUD.L",
+        "IWVL.L",
+        "ECAR.L",
+        "RBOT.L",
+        "IWMO.L",
+        "IUIT.L",
+        "EIMI.L",
+        "SJPA.L",
         "EMIM.L",
-        "IUSA.L",
-        "IWFQ.L",
-        "IUFS.L",
-        "CRUD.L"
+        "CNDX.L",
+        "AIGI.L",
+        "EQQQ.L",
+        "WCLD.L",
+        "VHVE.L",
+        "SWRD.L"
       ]
     },
     "DYNAMIC PLUS|top15|inverse_vol": {
       "metrics": {
         "months": 13,
-        "cagr": 0.0725682445211453,
-        "volatility": 0.21715317855171978,
-        "max_drawdown": -0.11700957688601521,
-        "sharpe_rf0": 0.4214587948238322,
-        "total_return": 0.07884821141394527
+        "cagr": 0.06697145519747849,
+        "volatility": 0.2174153170476183,
+        "max_drawdown": -0.11575150259433431,
+        "sharpe_rf0": 0.3969522154864616,
+        "total_return": 0.0727508506669361
       },
       "latest_holdings": [
-        "IBTM.L",
-        "IEAC.L",
-        "IHYG.L",
-        "IBTS.L",
-        "VFEM.L",
-        "XEON.DE",
-        "ERNE.L",
-        "CSH2.PA",
-        "IB01.L",
+        "CRUD.L",
+        "IWVL.L",
+        "ECAR.L",
+        "RBOT.L",
+        "IWMO.L",
+        "IUIT.L",
+        "EIMI.L",
+        "SJPA.L",
         "EMIM.L",
-        "IUSA.L",
-        "IWFQ.L",
-        "IUFS.L",
-        "CRUD.L"
+        "CNDX.L",
+        "AIGI.L",
+        "EQQQ.L",
+        "WCLD.L",
+        "VHVE.L",
+        "SWRD.L"
       ]
     },
     "ACWI|buy_hold": {
       "metrics": {
         "months": 13,
-        "cagr": 0.04864504101656886,
-        "volatility": 0.13693630763153403,
-        "max_drawdown": -0.0870674064729634,
-        "sharpe_rf0": 0.40958785197759956,
-        "total_return": 0.05280405672529209
+        "cagr": 0.08109816959275418,
+        "volatility": 0.13167528098167924,
+        "max_drawdown": -0.06113449384401359,
+        "sharpe_rf0": 0.6537365431550115,
+        "total_return": 0.08814614141785526
       },
       "latest_holdings": [
         "ACWI"
