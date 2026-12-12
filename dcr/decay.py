@@ -38,50 +38,87 @@ def download_monthly(tickers):
     return px,sorted(set(failed))
 
 def recovery_event(path):
-    # Wealth path after entry; reference price at entry is 1.0.
+    """Single-price-path episode. Entry wealth=1; event times are months from entry."""
     items=sorted((int(h),float(v)) for h,v in path.items() if pd.notna(v))
     if not items: return {"status":"insufficient_followup","observed_horizon":0}
-    hs=np.array([x[0] for x in items]); vals=np.array([x[1] for x in items])
-    ti=int(np.argmin(vals)); trough=float(vals[ti]); th=int(hs[ti])
-    out={"observed_horizon":int(hs[-1]),"trough_month":th,"trough_value":trough,
-         "drawdown_pct":trough-1,"recovery50_level":None,"recovery50_month":None,
-         "peak_month":None,"peak_value":None,"recovery_gain_pct":None,
-         "decay50_level":None,"decay_month":None,
-         "months_trough_to_recovery50":None,"months_trough_to_peak":None,
-         "months_peak_to_decay":None,"months_trough_to_decay":None,
-         "months_entry_to_recovery50":None,"months_entry_to_decay":None}
+    hs=np.array([x[0] for x in items],dtype=int); vals=np.array([x[1] for x in items],dtype=float)
+    ti=int(np.argmin(vals)); trough=float(vals[ti]); th=int(hs[ti]); horizon=int(hs[-1])
+    out={"observed_horizon":horizon,"trough_month":th,"trough_value":trough,
+      "drawdown_pct":trough-1,"recovery50_level":None,"recovery50_month":None,
+      "peak_month":None,"peak_value":None,"recovery_gain_pct":None,"decay50_level":None,
+      "decay_month":None,"months_trough_to_recovery50":None,"months_trough_to_peak":None,
+      "months_peak_to_decay":None,"months_trough_to_decay":None,"months_entry_to_recovery50":None,
+      "months_entry_to_decay":None,"months_after_recovery50_to_full_recovery":None,
+      "months_after_recovery50_to_giveback50":None,"post_recovery_outcome":"not_recovered_50pct",
+      "post_recovery_followup_months":0}
     if trough>=1:
         out["status"]="no_drawdown"; return out
-    # 100 -> 40: recovery starts at 40; halfway-loss confirmation is 70.
-    confirm=trough+(1-trough)*0.5
-    out["recovery50_level"]=confirm
+    # 100 -> 40 -> 70: recovery starts at 40; 70 confirms half the loss recovered.
+    confirm=trough+(1-trough)*0.5; out["recovery50_level"]=confirm
     ix=np.where((hs>th)&(vals>=confirm))[0]
     if not len(ix):
-        out["status"]="not_recovered_50pct"; return out
-    ch=int(hs[ix[0]])
-    out["recovery50_month"]=ch
-    out["months_trough_to_recovery50"]=ch-th
-    out["months_entry_to_recovery50"]=ch
-    pi=ti+int(np.argmax(vals[ti:]))
-    peak=float(vals[pi]); ph=int(hs[pi])
+        out["status"]="not_recovered_50pct_censored" if horizon<MAX_HORIZON else "not_recovered_50pct_36m"
+        return out
+    ci=int(ix[0]); ch=int(hs[ci]); out["recovery50_month"]=ch
+    out["months_trough_to_recovery50"]=ch-th; out["months_entry_to_recovery50"]=ch
+    pi=ti+int(np.argmax(vals[ti:])); peak=float(vals[pi]); ph=int(hs[pi])
     out["peak_month"]=ph; out["peak_value"]=peak
     out["recovery_gain_pct"]=peak/trough-1 if trough>0 else None
     out["months_trough_to_peak"]=ph-th
-    # Decay is triggered after the peak when half of the rebound from trough is surrendered.
-    decay=trough+(peak-trough)*0.5
-    out["decay50_level"]=decay
-    out["months_trough_to_decay"]=None
+    # Competing barriers after confirmation: return to entry vs surrender half of the rebound to confirmation.
+    giveback=trough+(confirm-trough)*0.5
+    out["post_recovery_followup_months"]=max(0,horizon-ch)
+    post_h=hs[ci+1:]; post_v=vals[ci+1:]
+    fi=np.where(post_v>=1.0)[0]; gi=np.where(post_v<=giveback)[0]
+    fm=int(post_h[fi[0]]-ch) if len(fi) else None
+    gm=int(post_h[gi[0]]-ch) if len(gi) else None
+    out["months_after_recovery50_to_full_recovery"]=fm
+    out["months_after_recovery50_to_giveback50"]=gm
+    if fm is not None and (gm is None or fm<gm): out["post_recovery_outcome"]="full_recovery_first"
+    elif gm is not None and (fm is None or gm<fm): out["post_recovery_outcome"]="giveback50_first"
+    elif fm is not None and gm is not None: out["post_recovery_outcome"]="same_month_both"
+    elif horizon-ch>=MAX_HORIZON: out["post_recovery_outcome"]="unresolved_36m"
+    else: out["post_recovery_outcome"]="right_censored"
+    decay=trough+(peak-trough)*0.5; out["decay50_level"]=decay
     dx=np.where((hs>ph)&(vals<=decay))[0]
     if len(dx):
-        dh=int(hs[dx[0]])
-        out["decay_month"]=dh
-        out["months_peak_to_decay"]=dh-ph
-        out["months_trough_to_decay"]=dh-th
-        out["months_entry_to_decay"]=dh
-        out["status"]="decayed_50pct"
+        dh=int(hs[dx[0]]); out["decay_month"]=dh
+        out["months_peak_to_decay"]=dh-ph; out["months_trough_to_decay"]=dh-th
+        out["months_entry_to_decay"]=dh; out["status"]="decayed_50pct"
     else:
-        out["status"]="recovery_not_decayed"
+        out["status"]="recovery_not_decayed_censored" if horizon<MAX_HORIZON else "recovery_not_decayed_36m"
     return out
+
+
+def dcr_group(category, name):
+    """Separate analytical universes; leveraged and commodities never enter equity cohorts."""
+    c=str(category or "").lower(); n=str(name or "").lower()
+    if "lever" in c or "short" in c or "leva" in c or any(x in n for x in [" 2x"," 3x"," 5x"," inverse"," bear "]): return "leveraged_short"
+    if "commodity" in c or any(x in n for x in ["gold","silver","copper","oil","crude","natural gas","uranium","wheat","commodity","platinum"]): return "commodities"
+    if "bond" in c: return "bonds"
+    if "monetary" in c: return "monetary"
+    if "thematic" in c or "theme" in c:
+        if any(x in n for x in ["artificial intelligence","robot","automation"]): return "thematic_ai_robotics"
+        if any(x in n for x in ["semiconductor","chip"]): return "thematic_semiconductors"
+        if any(x in n for x in ["clean energy","solar","wind","hydrogen","renewable"]): return "thematic_clean_energy"
+        if any(x in n for x in ["cyber","security"]): return "thematic_cybersecurity"
+        if any(x in n for x in ["biotech","biotechnology","genomic"]): return "thematic_biotech"
+        if any(x in n for x in ["health","medical"]): return "thematic_health"
+        if any(x in n for x in ["defence","defense","aerospace"]): return "thematic_defence_aerospace"
+        if any(x in n for x in ["electric vehicle","battery","lithium"]): return "thematic_electric_mobility"
+        return "thematic_other"
+    if "geographic" in c or any(x in c for x in ["china","india","japan","europe","usa","emerging"]):
+        if "china" in n: return "geographic_china"
+        if "india" in n: return "geographic_india"
+        if "japan" in n or "nikkei" in n: return "geographic_japan"
+        if "europe" in n or "euro stoxx" in n or "stoxx 600" in n: return "geographic_europe"
+        if any(x in n for x in ["usa","u.s.","s&p 500","nasdaq","russell 2000","msci usa"]): return "geographic_usa"
+        if any(x in n for x in ["emerging markets","em markets","msci em"]): return "geographic_emerging_markets"
+        return "geographic_other"
+    if "factor" in c or any(x in n for x in ["momentum","value","quality","minimum volatility","dividend","multifactor"]): return "factor"
+    if any(x in n for x in ["technology","financial","healthcare","health care","energy","industrial","consumer","utilities","real estate","materials","communication services"]): return "sector"
+    if c in ("global","equity_global_sector","benchmark") or any(x in n for x in ["world","all-world","global equity","msci acwi"]): return "global_equity"
+    return "equity_other"
 
 def main():
     u=pd.read_csv(ROOT/"universe.csv").drop_duplicates("ticker").fillna("")
@@ -140,19 +177,25 @@ def main():
           portfolio_events.append({"strategy":strategy,"top_n":n,"weighting":weighting,"family":family,
              "signal_date":signal.date().isoformat(),"entry_date":entry.date().isoformat(),
              **recovery_event(basket_path)})
-          for t,weight in w.items():
-            if t not in px or pd.isna(px.at[entry,t]) or px.at[entry,t]<=0: continue
-            path={}; annual_ter=float(ter.get(t,.002) or .002)
-            for h in range(1,MAX_HORIZON+1):
-              j=i+h
-              if j>=len(px.index): break
-              pval=px.at[px.index[j],t]
-              if pd.notna(pval): path[h]=(pval/px.at[entry,t])*(1-annual_ter)**(h/12)
-            asset_events.append({"strategy":strategy,"top_n":n,"weighting":weighting,
-              "ticker":t,"name":meta.at[t,"name"] if "name" in meta.columns else t,
-              "category":cats.get(t,"unclassified"),"weight_at_entry":weight,
-              "signal_date":signal.date().isoformat(),"entry_date":entry.date().isoformat(),
-              **recovery_event(path)})
+    # Independent ETF episodes: one observation per ETF and monthly entry, never per portfolio.
+    asset_events=[]
+    for t in assets:
+      if t not in meta.index: continue
+      category=str(meta.at[t,"category"]) if "category" in meta.columns else "unclassified"
+      name=str(meta.at[t,"name"]) if "name" in meta.columns else t
+      group=dcr_group(category,name)
+      annual_ter=float(meta.at[t,"ter"]) if "ter" in meta.columns and pd.notna(meta.at[t,"ter"]) else .002
+      for i in range(13,len(px.index)-1):
+        entry=px.index[i]
+        if pd.isna(px.at[entry,t]) or px.at[entry,t]<=0: continue
+        path={}
+        for h in range(1,MAX_HORIZON+1):
+          j=i+h
+          if j>=len(px.index): break
+          pval=px.at[px.index[j],t]
+          if pd.notna(pval): path[h]=(pval/px.at[entry,t])*(1-annual_ter)**(h/12)
+        asset_events.append({"ticker":t,"name":name,"category":category,"dcr_group":group,
+          "entry_date":entry.date().isoformat(),**recovery_event(path)})
     d=pd.DataFrame(records)
     if d.empty: raise RuntimeError("No valid decay cohorts")
     keys=["strategy","top_n","weighting","family","holding_months"]
@@ -171,17 +214,55 @@ def main():
       median_months_from_trough=("months_trough_to_decay","median"),
       mean_months_peak_to_decay=("months_peak_to_decay","mean")).reset_index()
     status=ev.groupby(ekeys+["status"]).size().rename("cohorts").reset_index()
-    aset=aev.groupby(["strategy","category","status"]).agg(
-      observations=("ticker","size"),unique_etfs=("ticker","nunique"),
-      mean_drawdown=("drawdown_pct","mean"),
+    # ETF-only statistics; no strategy/top-N/weighting duplicates.
+    recovered=aev[aev.recovery50_month.notna()].copy()
+    ranking=recovered.groupby("dcr_group").agg(
+      episodes=("ticker","size"),unique_etfs=("ticker","nunique"),
+      min_months_trough_to_recovery50=("months_trough_to_recovery50","min"),
+      max_months_trough_to_recovery50=("months_trough_to_recovery50","max"),
       mean_months_trough_to_recovery50=("months_trough_to_recovery50","mean"),
-      mean_months_trough_to_decay=("months_trough_to_decay","mean"),
-      median_months_trough_to_decay=("months_trough_to_decay","median")).reset_index()
+      median_months_trough_to_recovery50=("months_trough_to_recovery50","median"),
+      mean_drawdown=("drawdown_pct","mean")).reset_index()
+    status_asset=aev.groupby(["dcr_group","status"]).agg(
+      episodes=("ticker","size"),unique_etfs=("ticker","nunique")).reset_index()
+    # Competing-risk probabilities from the recovery-50% confirmation.
+    post=recovered[recovered.recovery50_month.notna()]
+    def probability_table(frame, group_name=None):
+      rows=[]
+      for month in range(1,MAX_HORIZON+1):
+        eligible=frame[(frame.post_recovery_followup_months>=month) |
+          (frame.months_after_recovery50_to_full_recovery.notna() & (frame.months_after_recovery50_to_full_recovery<=month)) |
+          (frame.months_after_recovery50_to_giveback50.notna() & (frame.months_after_recovery50_to_giveback50<=month))]
+        full=((eligible.months_after_recovery50_to_full_recovery.notna()) &
+          (eligible.months_after_recovery50_to_full_recovery<=month) &
+          ((eligible.months_after_recovery50_to_giveback50.isna()) |
+           (eligible.months_after_recovery50_to_full_recovery<eligible.months_after_recovery50_to_giveback50))).sum()
+        give=((eligible.months_after_recovery50_to_giveback50.notna()) &
+          (eligible.months_after_recovery50_to_giveback50<=month) &
+          ((eligible.months_after_recovery50_to_full_recovery.isna()) |
+           (eligible.months_after_recovery50_to_giveback50<eligible.months_after_recovery50_to_full_recovery))).sum()
+        denom=len(eligible)
+        row={"months_after_recovery50":month,"eligible_events":denom,
+          "full_recovery_first":int(full),"giveback50_first":int(give),
+          "prob_full_recovery_first":float(full/denom) if denom else np.nan,
+          "prob_giveback50_first":float(give/denom) if denom else np.nan,
+          "unresolved_share":float(max(0,denom-full-give)/denom) if denom else np.nan}
+        if group_name is not None: row["dcr_group"]=group_name
+        rows.append(row)
+      return rows
+    post_summary=pd.DataFrame(probability_table(post))
+    post_group_rows=[]
+    for group,gdf in post.groupby("dcr_group"):
+      post_group_rows.extend(probability_table(gdf,group))
+    post_group_summary=pd.DataFrame(post_group_rows)
     OUT.mkdir(exist_ok=True)
     summary.to_csv(OUT/"decay.csv",index=False); d.to_csv(OUT/"decay_cohorts.csv",index=False)
     ev.to_csv(OUT/"decay_events.csv",index=False); es.to_csv(OUT/"decay_event_summary.csv",index=False)
     status.to_csv(OUT/"decay_status.csv",index=False); aev.to_csv(OUT/"decay_asset_events.csv",index=False)
-    aset.to_csv(OUT/"decay_asset_summary.csv",index=False)
+    ranking.to_csv(OUT/"decay_asset_recovery_ranking.csv",index=False)
+    status_asset.to_csv(OUT/"decay_asset_status.csv",index=False)
+    post_summary.to_csv(OUT/"decay_post_recovery_probability.csv",index=False)
+    post_group_summary.to_csv(OUT/"decay_post_recovery_probability_by_group.csv",index=False)
     coverage=[]
     for r in u.itertuples(index=False):
       t=r.ticker; ser=px[t].dropna() if t in px else pd.Series(dtype=float)
@@ -212,7 +293,23 @@ def main():
     report += ["","## Rendimento assoluto per orizzonte","","| Strategia | Top N | Peso | Famiglia | Mesi | Coorti | Rendimento medio | Positivi | Extra vs ACWI |","|---|---:|---|---|---:|---:|---:|---:|---:|"]
     for r in summary.itertuples(index=False):
       report.append(f"| {r.strategy} | {r.top_n} | {r.weighting} | {r.family} | {r.holding_months} | {r.observations} | {r.mean_return:.1%} | {r.positive_return_rate:.1%} | {r.mean_excess_vs_acwi:.1%} |")
-    report += ["","## Singoli ETF","Dettaglio: decay_asset_events.csv; sintesi per strategia/categoria/stato: decay_asset_summary.csv."]
+    report += ["","## ETF singoli — ranking dei tempi di recupero del 50%",
+      "Una osservazione per ETF e data d'ingresso mensile; nessuna duplicazione per strategia, Top-N o peso. Le categorie leveraged/short, commodities, bond e monetary sono tenute separate.",
+      "| Gruppo | Episodi recuperati | ETF unici | Min mesi | Max mesi | Media mesi | Mediana mesi | Drawdown medio |",
+      "|---|---:|---:|---:|---:|---:|---:|---:|"]
+    for r in ranking.itertuples(index=False):
+      report.append(f"| {r.dcr_group} | {r.episodes} | {r.unique_etfs} | {r.min_months_trough_to_recovery50} | {r.max_months_trough_to_recovery50} | {r.mean_months_trough_to_recovery50:.1f} | {r.median_months_trough_to_recovery50:.1f} | {r.mean_drawdown:.1%} |")
+    report += ["","## Dopo il recupero del 50% — probabilità cumulative",
+      "Successo = ritorno al prezzo d'ingresso prima di restituire metà del recupero già effettuato. Insuccesso = restituzione di metà del recupero prima del ritorno al prezzo d'ingresso. Gli episodi senza follow-up sufficiente sono censurati.",
+      "| Mesi dal recupero 50% | Episodi eleggibili | Ritorno a pari prima | Restituzione 50% prima | Non risolti |",
+      "|---:|---:|---:|---:|---:|"]
+    for r in post_summary.itertuples(index=False):
+      report.append(f"| {r.months_after_recovery50} | {r.eligible_events} | {r.prob_full_recovery_first:.1%} | {r.prob_giveback50_first:.1%} | {r.unresolved_share:.1%} |")
+    report += ["","## Stato episodi ETF singoli","","| Gruppo | Stato | Episodi | ETF unici |","|---|---|---:|---:|"]
+    for r in status_asset.itertuples(index=False):
+      report.append(f"| {r.dcr_group} | {r.status} | {r.episodes} | {r.unique_etfs} |")
+    report += ["","Dettaglio ETF: decay_asset_events.csv; ranking: decay_asset_recovery_ranking.csv; probabilità per gruppo: decay_post_recovery_probability_by_group.csv; copertura: coverage.csv."]
+
     (OUT/"decay_report.md").write_text("\n".join(report)+"\n",encoding="utf-8")
     print(f"DCR decay: {len(u)-1} strumenti; {len(d)} osservazioni coorte-orizzonte; {len(ev)} coorti; {len(aev)} eventi ETF; {len(decayed)} decadimenti paniere. Dati fino al {px.index[-1].date()}")
 
