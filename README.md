@@ -1,0 +1,2 @@
+# DCRCHATREPOSITORY
+Strategia contrarian
