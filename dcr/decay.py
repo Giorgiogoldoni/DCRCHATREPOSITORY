@@ -12,11 +12,27 @@ MAX_HORIZON=36
 
 def download_monthly(tickers):
     frames=[]; failed=[]
+    # Fetch the required benchmark alone so Yahoo's timezone SQLite cache is not
+    # contended by the multithreaded ETF batches.
+    tickers=list(tickers)
+    if "ACWI" in tickers:
+        try:
+            br=yf.download("ACWI",start="2005-01-01",auto_adjust=True,progress=False,threads=False,timeout=45)
+            if br is not None and not br.empty:
+                if isinstance(br.columns,pd.MultiIndex):
+                    bc=br["Close"] if "Close" in br.columns.get_level_values(0) else None
+                    if isinstance(bc,pd.DataFrame): bc=bc.iloc[:,0]
+                else:
+                    bc=br["Close"] if "Close" in br.columns else None
+                if bc is not None: frames.append(pd.DataFrame({"ACWI":bc}))
+        except Exception as e:
+            print(f"Dedicated ACWI download failed: {type(e).__name__}: {e}",flush=True)
+        tickers=[t for t in tickers if t!="ACWI"]
     for start in range(0,len(tickers),BATCH):
         batch=tickers[start:start+BATCH]
         try:
             raw=yf.download(batch,start="2005-01-01",auto_adjust=True,progress=False,
-                            threads=False,group_by="column",timeout=45)
+                            threads=True,group_by="column",timeout=45)
             if raw is None or raw.empty:
                 failed.extend(batch); continue
             if isinstance(raw.columns,pd.MultiIndex):
