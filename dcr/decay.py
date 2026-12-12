@@ -100,7 +100,8 @@ def dcr_group(category, name):
     if "bond" in c: return "bonds"
     if "monetary" in c: return "monetary"
     if "factor" in c or any(x in n for x in ["momentum","value","quality","minimum volatility","dividend","multifactor"]): return "factor"
-    if "thematic" in c or "theme" in c:
+    theme_terms=["artificial intelligence","robot","automation","semiconductor","chip","clean energy","solar","wind","hydrogen","renewable","cyber","biotech","biotechnology","genomic","defence","defense","aerospace","electric vehicle","battery","lithium","gaming","space","water"]
+    if "thematic" in c or "theme" in c or any(x in n for x in theme_terms):
         if any(x in n for x in ["artificial intelligence","robot","automation"]): return "thematic_ai_robotics"
         if any(x in n for x in ["semiconductor","chip"]): return "thematic_semiconductors"
         if any(x in n for x in ["clean energy","solar","wind","hydrogen","renewable"]): return "thematic_clean_energy"
