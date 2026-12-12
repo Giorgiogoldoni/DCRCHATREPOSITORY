@@ -44,10 +44,6 @@ jobs:
           pip install -r requirements.txt
       - name: Build complete ETF universe
         run: python dcr/build_universe.py
-      - name: Run DCR
-        env:
-          PERIOD: ${{ github.event.inputs.period || 'quick' }}
-        run: python dcr/backtest.py --period "$PERIOD"
       - name: Calculate 1-to-36-month decay
         run: python dcr/decay.py
       - name: Commit results
