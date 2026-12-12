@@ -191,7 +191,7 @@ def main():
             valid=[(t,v) for t,v in w.items() if pd.notna(px.at[entry,t]) and pd.notna(px.at[date,t]) and px.at[entry,t]>0]
             invested=sum(v for _,v in valid)
             if invested<=0 or pd.isna(px.at[date,"ACWI"]): continue
-            basket=sum(v*((px.at[date,t]/px.at[entry,t])*(1-float(ter.get(t,.002) or .002))**(h/12)-1) for t,v in valid)/invested-COST_BPS/10000
+            basket=sum(v*(px.at[date,t]/px.at[entry,t]-1) for t,v in valid)/invested-COST_BPS/10000
             bench=px.at[date,"ACWI"]/px.at[entry,"ACWI"]-1
             basket_path[h]=1+basket
             records.append({"strategy":strategy,"top_n":n,"weighting":weighting,"family":family,
@@ -208,7 +208,6 @@ def main():
       category=str(meta.at[t,"category"]) if "category" in meta.columns else "unclassified"
       name=str(meta.at[t,"name"]) if "name" in meta.columns else t
       group=dcr_group(category,name)
-      annual_ter=float(meta.at[t,"ter"]) if "ter" in meta.columns and pd.notna(meta.at[t,"ter"]) else .002
       for i in range(13,len(px.index)-1):
         entry=px.index[i]
         if pd.isna(px.at[entry,t]) or px.at[entry,t]<=0: continue
@@ -217,7 +216,7 @@ def main():
           j=i+h
           if j>=len(px.index): break
           pval=px.at[px.index[j],t]
-          if pd.notna(pval): path[h]=(pval/px.at[entry,t])*(1-annual_ter)**(h/12)
+          if pd.notna(pval): path[h]=pval/px.at[entry,t]
         asset_events.append({"ticker":t,"name":name,"category":category,"dcr_group":group,
           "entry_date":entry.date().isoformat(),**recovery_event(path)})
     d=pd.DataFrame(records)
@@ -305,7 +304,7 @@ def main():
       "Dopo il minimo si misura il massimo raggiunto. Il decadimento scatta quando restituisce il 50% del guadagno tra minimo e massimo: minimo 40, massimo 120, soglia 80.",
       "Sono misurati separatamente minimo-conferma, minimo-massimo, massimo-decadimento e ingresso-decadimento. Stati senza conferma o senza decadimento sono censurati, non forzati.",
       "La regola è applicata ai singoli ETF selezionati e ai panieri statici delle coorti mensili. ACWI resta confronto secondario.",
-      "Prezzi Yahoo auto_adjust=True; TER stimato dedotto nel tempo; costo di ingresso panieri 10 bps; dati mensili a fine mese.",
+      "Prezzi Yahoo auto_adjust=True: il TER non viene sottratto una seconda volta perché è già incorporato nel valore/prezzo dell'ETF. Costo di ingresso panieri 10 bps; dati mensili a fine mese.",
       "Le coorti si sovrappongono e non sono indipendenti. L'universo corrente comporta survivorship/selection bias; verificare coverage.csv.",
       "## Universo per prodotto e categoria","","| Prodotto | Categoria | Strumenti |","|---|---|---:|"]
     for r in uc.itertuples(index=False): report.append(f"| {r.product_type} | {r.category} | {r.instruments} |")
