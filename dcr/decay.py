@@ -248,6 +248,30 @@ def main():
       mean_drawdown=("drawdown_pct","mean")).reset_index()
     status_asset=aev.groupby(["dcr_group","status"]).agg(
       episodes=("ticker","size"),unique_etfs=("ticker","nunique")).reset_index()
+    ticker_recovery=recovered.groupby(["dcr_group","ticker","name"]).agg(
+      episodes=("ticker","size"),
+      min_months=("months_trough_to_recovery50","min"),
+      max_months=("months_trough_to_recovery50","max"),
+      mean_months=("months_trough_to_recovery50","mean"),
+      median_months=("months_trough_to_recovery50","median"),
+      mean_drawdown=("drawdown_pct","mean")).reset_index()
+    ticker_recovery=ticker_recovery.sort_values(["dcr_group","mean_months","ticker"])
+    decayed_assets=aev[aev.status=="decayed_50pct"].copy()
+    decay_group=decayed_assets.groupby("dcr_group").agg(
+      episodes=("ticker","size"),unique_etfs=("ticker","nunique"),
+      min_months=("months_trough_to_decay","min"),
+      max_months=("months_trough_to_decay","max"),
+      mean_months=("months_trough_to_decay","mean"),
+      median_months=("months_trough_to_decay","median"),
+      mean_peak_to_decay=("months_peak_to_decay","mean")).reset_index()
+    ticker_decay=decayed_assets.groupby(["dcr_group","ticker","name"]).agg(
+      episodes=("ticker","size"),
+      min_months=("months_trough_to_decay","min"),
+      max_months=("months_trough_to_decay","max"),
+      mean_months=("months_trough_to_decay","mean"),
+      median_months=("months_trough_to_decay","median"),
+      mean_peak_to_decay=("months_peak_to_decay","mean")).reset_index()
+    ticker_decay=ticker_decay.sort_values(["dcr_group","mean_months","ticker"])
     # Competing-risk probabilities from the recovery-50% confirmation.
     post=recovered[recovered.recovery50_month.notna()]
     def probability_table(frame, group_name=None):
@@ -283,6 +307,9 @@ def main():
     ev.to_csv(OUT/"decay_events.csv",index=False); es.to_csv(OUT/"decay_event_summary.csv",index=False)
     status.to_csv(OUT/"decay_status.csv",index=False); aev.to_csv(OUT/"decay_asset_events.csv",index=False)
     ranking.to_csv(OUT/"decay_asset_recovery_ranking.csv",index=False)
+    ticker_recovery.to_csv(OUT/"decay_asset_ticker_recovery_ranking.csv",index=False)
+    decay_group.to_csv(OUT/"decay_asset_decay_group_summary.csv",index=False)
+    ticker_decay.to_csv(OUT/"decay_asset_ticker_decay_ranking.csv",index=False)
     status_asset.to_csv(OUT/"decay_asset_status.csv",index=False)
     post_summary.to_csv(OUT/"decay_post_recovery_probability.csv",index=False)
     post_group_summary.to_csv(OUT/"decay_post_recovery_probability_by_group.csv",index=False)
@@ -322,6 +349,12 @@ def main():
       "|---|---:|---:|---:|---:|---:|---:|---:|"]
     for r in ranking.itertuples(index=False):
       report.append(f"| {r.dcr_group} | {r.episodes} | {r.unique_etfs} | {r.min_months_trough_to_recovery50} | {r.max_months_trough_to_recovery50} | {r.mean_months_trough_to_recovery50:.1f} | {r.median_months_trough_to_recovery50:.1f} | {r.mean_drawdown:.1%} |")
+    report += ["","## Tempi di decadimento — sintesi per gruppo",
+      "| Gruppo | Episodi decaduti | ETF unici | Min mesi dal minimo | Max mesi dal minimo | Media | Mediana | Media picco-decadimento |",
+      "|---|---:|---:|---:|---:|---:|---:|---:|"]
+    for r in decay_group.itertuples(index=False):
+      report.append(f"| {r.dcr_group} | {r.episodes} | {r.unique_etfs} | {r.min_months} | {r.max_months} | {r.mean_months:.1f} | {r.median_months:.1f} | {r.mean_peak_to_decay:.1f} |")
+    report += ["","Classifiche per singolo ETF: decay_asset_ticker_recovery_ranking.csv (tempi di recupero) e decay_asset_ticker_decay_ranking.csv (tempi di decadimento)."]
     report += ["","## Dopo il recupero del 50% — probabilità cumulative",
       "Successo = ritorno al prezzo d'ingresso prima di restituire metà del recupero già effettuato. Insuccesso = restituzione di metà del recupero prima del ritorno al prezzo d'ingresso. Gli episodi senza follow-up sufficiente sono censurati.",
       "| Mesi dal recupero 50% | Episodi eleggibili | Ritorno a pari prima | Restituzione 50% prima | Non risolti |",
@@ -331,7 +364,7 @@ def main():
     report += ["","## Stato episodi ETF singoli","","| Gruppo | Stato | Episodi | ETF unici |","|---|---|---:|---:|"]
     for r in status_asset.itertuples(index=False):
       report.append(f"| {r.dcr_group} | {r.status} | {r.episodes} | {r.unique_etfs} |")
-    report += ["","Dettaglio ETF: decay_asset_events.csv; ranking: decay_asset_recovery_ranking.csv; probabilità per gruppo: decay_post_recovery_probability_by_group.csv; copertura: coverage.csv."]
+    report += ["","Dettaglio ETF: decay_asset_events.csv; ranking per gruppo: decay_asset_recovery_ranking.csv; ranking ETF: decay_asset_ticker_recovery_ranking.csv e decay_asset_ticker_decay_ranking.csv; probabilità per gruppo: decay_post_recovery_probability_by_group.csv; copertura: coverage.csv."]
 
     (OUT/"decay_report.md").write_text("\n".join(report)+"\n",encoding="utf-8")
     print(f"DCR decay: {len(u)-1} strumenti; {len(d)} osservazioni coorte-orizzonte; {len(ev)} coorti; {len(aev)} eventi ETF; {len(decayed)} decadimenti paniere. Dati fino al {px.index[-1].date()}")
