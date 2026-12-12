@@ -17,9 +17,12 @@ Paniere iniziale modificabile in `universe.csv`: ETF UCITS europei globali, regi
 
 **Limite importante:** il paniere iniziale è una lista corrente, non un archivio point-in-time di tutti gli ETF esistiti. È quindi presente survivorship/selection bias. I risultati sono preliminari finché non sarà integrato un archivio storico degli ETF cessati e delle loro quotazioni. Nessun dato mancante viene inventato.
 
-## Avvio
-GitHub → **Actions** → **DCR Backtest** → **Run workflow**.
+## Simulazioni rapide
+Il workflow offre tre modalità selezionabili da **Actions → DCR Backtest → Run workflow**:
+- `quick`: ultimi 3 anni (predefinita, per controlli veloci).
+- `standard`: ultimi 5 anni.
+- `full`: dal 2005, se i dati sono disponibili.
 
-Il workflow genera `dcr/results.json` e `dcr/report.md`.
+Le modalità brevi riducono il download e il tempo di calcolo. Ogni esecuzione genera `dcr/results.json` e `dcr/report.md`.
 
 Risultati storici simulati, non previsioni né garanzie e non costituiscono consulenza finanziaria.
