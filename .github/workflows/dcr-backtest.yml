@@ -45,7 +45,9 @@ jobs:
         env:
           PERIOD: ${{ github.event.inputs.period || 'quick' }}
         run: python dcr/backtest.py --period "$PERIOD"
-      - name: Calculate 1-to-36-month decay\n        run: python dcr/decay.py\n      - name: Commit results
+      - name: Calculate 1-to-36-month decay
+        run: python dcr/decay.py
+      - name: Commit results
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
