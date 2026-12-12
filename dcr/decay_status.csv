@@ -1,344 +1,396 @@
 strategy,top_n,weighting,family,status,cohorts
 CONTRARIAN,5,equal,commodity,decayed_50pct,1
-CONTRARIAN,5,equal,commodity,not_recovered_50pct,1
-CONTRARIAN,5,equal,commodity,recovery_not_decayed,1
+CONTRARIAN,5,equal,commodity,not_recovered_50pct_36m,1
+CONTRARIAN,5,equal,commodity,recovery_not_decayed_36m,1
 CONTRARIAN,5,equal,geographic,decayed_50pct,1
-CONTRARIAN,5,equal,geographic,recovery_not_decayed,8
+CONTRARIAN,5,equal,geographic,recovery_not_decayed_36m,8
 CONTRARIAN,5,equal,leveraged_short,decayed_50pct,49
 CONTRARIAN,5,equal,leveraged_short,no_drawdown,15
-CONTRARIAN,5,equal,leveraged_short,not_recovered_50pct,72
-CONTRARIAN,5,equal,leveraged_short,recovery_not_decayed,57
+CONTRARIAN,5,equal,leveraged_short,not_recovered_50pct_36m,65
+CONTRARIAN,5,equal,leveraged_short,not_recovered_50pct_censored,7
+CONTRARIAN,5,equal,leveraged_short,recovery_not_decayed_36m,49
+CONTRARIAN,5,equal,leveraged_short,recovery_not_decayed_censored,8
 CONTRARIAN,5,equal,mixed,decayed_50pct,4
 CONTRARIAN,5,equal,mixed,no_drawdown,2
-CONTRARIAN,5,equal,mixed,recovery_not_decayed,2
+CONTRARIAN,5,equal,mixed,recovery_not_decayed_36m,2
 CONTRARIAN,5,inverse_vol,commodity,decayed_50pct,1
-CONTRARIAN,5,inverse_vol,commodity,recovery_not_decayed,1
+CONTRARIAN,5,inverse_vol,commodity,recovery_not_decayed_36m,1
 CONTRARIAN,5,inverse_vol,equity_global_sector,no_drawdown,1
-CONTRARIAN,5,inverse_vol,equity_global_sector,not_recovered_50pct,1
-CONTRARIAN,5,inverse_vol,equity_global_sector,recovery_not_decayed,2
+CONTRARIAN,5,inverse_vol,equity_global_sector,not_recovered_50pct_36m,1
+CONTRARIAN,5,inverse_vol,equity_global_sector,recovery_not_decayed_36m,2
 CONTRARIAN,5,inverse_vol,geographic,decayed_50pct,3
 CONTRARIAN,5,inverse_vol,geographic,no_drawdown,1
-CONTRARIAN,5,inverse_vol,geographic,not_recovered_50pct,1
-CONTRARIAN,5,inverse_vol,geographic,recovery_not_decayed,15
-CONTRARIAN,5,inverse_vol,leveraged_long,not_recovered_50pct,1
+CONTRARIAN,5,inverse_vol,geographic,not_recovered_50pct_36m,1
+CONTRARIAN,5,inverse_vol,geographic,recovery_not_decayed_36m,15
+CONTRARIAN,5,inverse_vol,leveraged_long,not_recovered_50pct_censored,1
 CONTRARIAN,5,inverse_vol,leveraged_short,decayed_50pct,37
 CONTRARIAN,5,inverse_vol,leveraged_short,no_drawdown,17
-CONTRARIAN,5,inverse_vol,leveraged_short,not_recovered_50pct,54
-CONTRARIAN,5,inverse_vol,leveraged_short,recovery_not_decayed,44
+CONTRARIAN,5,inverse_vol,leveraged_short,not_recovered_50pct_36m,47
+CONTRARIAN,5,inverse_vol,leveraged_short,not_recovered_50pct_censored,7
+CONTRARIAN,5,inverse_vol,leveraged_short,recovery_not_decayed_36m,36
+CONTRARIAN,5,inverse_vol,leveraged_short,recovery_not_decayed_censored,8
 CONTRARIAN,5,inverse_vol,mixed,decayed_50pct,10
 CONTRARIAN,5,inverse_vol,mixed,no_drawdown,4
-CONTRARIAN,5,inverse_vol,mixed,not_recovered_50pct,7
-CONTRARIAN,5,inverse_vol,mixed,recovery_not_decayed,13
-CONTRARIAN,10,equal,commodity,recovery_not_decayed,1
-CONTRARIAN,10,equal,geographic,recovery_not_decayed,3
-CONTRARIAN,10,equal,leveraged_short,decayed_50pct,50
+CONTRARIAN,5,inverse_vol,mixed,not_recovered_50pct_36m,7
+CONTRARIAN,5,inverse_vol,mixed,recovery_not_decayed_36m,13
+CONTRARIAN,10,equal,commodity,recovery_not_decayed_36m,1
+CONTRARIAN,10,equal,geographic,recovery_not_decayed_36m,3
+CONTRARIAN,10,equal,leveraged_short,decayed_50pct,49
 CONTRARIAN,10,equal,leveraged_short,no_drawdown,20
-CONTRARIAN,10,equal,leveraged_short,not_recovered_50pct,51
-CONTRARIAN,10,equal,leveraged_short,recovery_not_decayed,53
+CONTRARIAN,10,equal,leveraged_short,not_recovered_50pct_36m,46
+CONTRARIAN,10,equal,leveraged_short,not_recovered_50pct_censored,5
+CONTRARIAN,10,equal,leveraged_short,recovery_not_decayed_36m,48
+CONTRARIAN,10,equal,leveraged_short,recovery_not_decayed_censored,6
 CONTRARIAN,10,equal,mixed,decayed_50pct,7
 CONTRARIAN,10,equal,mixed,no_drawdown,5
-CONTRARIAN,10,equal,mixed,not_recovered_50pct,8
-CONTRARIAN,10,equal,mixed,recovery_not_decayed,15
-CONTRARIAN,10,inverse_vol,equity_global_sector,not_recovered_50pct,1
-CONTRARIAN,10,inverse_vol,equity_global_sector,recovery_not_decayed,1
-CONTRARIAN,10,inverse_vol,geographic,recovery_not_decayed,10
+CONTRARIAN,10,equal,mixed,not_recovered_50pct_36m,8
+CONTRARIAN,10,equal,mixed,recovery_not_decayed_36m,15
+CONTRARIAN,10,inverse_vol,equity_global_sector,decayed_50pct,1
+CONTRARIAN,10,inverse_vol,equity_global_sector,not_recovered_50pct_36m,1
+CONTRARIAN,10,inverse_vol,geographic,recovery_not_decayed_36m,10
 CONTRARIAN,10,inverse_vol,leveraged_short,decayed_50pct,33
 CONTRARIAN,10,inverse_vol,leveraged_short,no_drawdown,18
-CONTRARIAN,10,inverse_vol,leveraged_short,not_recovered_50pct,44
-CONTRARIAN,10,inverse_vol,leveraged_short,recovery_not_decayed,38
-CONTRARIAN,10,inverse_vol,mixed,decayed_50pct,17
+CONTRARIAN,10,inverse_vol,leveraged_short,not_recovered_50pct_36m,36
+CONTRARIAN,10,inverse_vol,leveraged_short,not_recovered_50pct_censored,7
+CONTRARIAN,10,inverse_vol,leveraged_short,recovery_not_decayed_36m,33
+CONTRARIAN,10,inverse_vol,leveraged_short,recovery_not_decayed_censored,6
+CONTRARIAN,10,inverse_vol,mixed,decayed_50pct,16
 CONTRARIAN,10,inverse_vol,mixed,no_drawdown,8
-CONTRARIAN,10,inverse_vol,mixed,not_recovered_50pct,14
-CONTRARIAN,10,inverse_vol,mixed,recovery_not_decayed,29
-CONTRARIAN,15,equal,commodity,recovery_not_decayed,1
-CONTRARIAN,15,equal,geographic,recovery_not_decayed,2
-CONTRARIAN,15,equal,leveraged_short,decayed_50pct,35
+CONTRARIAN,10,inverse_vol,mixed,not_recovered_50pct_36m,14
+CONTRARIAN,10,inverse_vol,mixed,recovery_not_decayed_36m,30
+CONTRARIAN,15,equal,commodity,recovery_not_decayed_36m,1
+CONTRARIAN,15,equal,geographic,recovery_not_decayed_36m,2
+CONTRARIAN,15,equal,leveraged_short,decayed_50pct,36
 CONTRARIAN,15,equal,leveraged_short,no_drawdown,15
-CONTRARIAN,15,equal,leveraged_short,not_recovered_50pct,48
-CONTRARIAN,15,equal,leveraged_short,recovery_not_decayed,52
-CONTRARIAN,15,equal,mixed,decayed_50pct,14
+CONTRARIAN,15,equal,leveraged_short,not_recovered_50pct_36m,44
+CONTRARIAN,15,equal,leveraged_short,not_recovered_50pct_censored,3
+CONTRARIAN,15,equal,leveraged_short,recovery_not_decayed_36m,39
+CONTRARIAN,15,equal,leveraged_short,recovery_not_decayed_censored,13
+CONTRARIAN,15,equal,mixed,decayed_50pct,15
 CONTRARIAN,15,equal,mixed,no_drawdown,9
-CONTRARIAN,15,equal,mixed,not_recovered_50pct,11
-CONTRARIAN,15,equal,mixed,recovery_not_decayed,26
-CONTRARIAN,15,inverse_vol,bond,recovery_not_decayed,1
-CONTRARIAN,15,inverse_vol,commodity,recovery_not_decayed,1
-CONTRARIAN,15,inverse_vol,equity_global_sector,not_recovered_50pct,1
-CONTRARIAN,15,inverse_vol,geographic,recovery_not_decayed,7
+CONTRARIAN,15,equal,mixed,not_recovered_50pct_36m,11
+CONTRARIAN,15,equal,mixed,recovery_not_decayed_36m,25
+CONTRARIAN,15,inverse_vol,bond,recovery_not_decayed_36m,1
+CONTRARIAN,15,inverse_vol,commodity,recovery_not_decayed_36m,1
+CONTRARIAN,15,inverse_vol,equity_global_sector,not_recovered_50pct_36m,1
+CONTRARIAN,15,inverse_vol,geographic,recovery_not_decayed_36m,7
 CONTRARIAN,15,inverse_vol,leveraged_short,decayed_50pct,21
 CONTRARIAN,15,inverse_vol,leveraged_short,no_drawdown,14
-CONTRARIAN,15,inverse_vol,leveraged_short,not_recovered_50pct,35
-CONTRARIAN,15,inverse_vol,leveraged_short,recovery_not_decayed,42
-CONTRARIAN,15,inverse_vol,mixed,decayed_50pct,26
+CONTRARIAN,15,inverse_vol,leveraged_short,not_recovered_50pct_36m,30
+CONTRARIAN,15,inverse_vol,leveraged_short,not_recovered_50pct_censored,5
+CONTRARIAN,15,inverse_vol,leveraged_short,recovery_not_decayed_36m,28
+CONTRARIAN,15,inverse_vol,leveraged_short,recovery_not_decayed_censored,14
+CONTRARIAN,15,inverse_vol,mixed,decayed_50pct,25
 CONTRARIAN,15,inverse_vol,mixed,no_drawdown,14
-CONTRARIAN,15,inverse_vol,mixed,not_recovered_50pct,14
-CONTRARIAN,15,inverse_vol,mixed,recovery_not_decayed,37
-DYNAMIC,5,equal,commodity,not_recovered_50pct,13
+CONTRARIAN,15,inverse_vol,mixed,not_recovered_50pct_36m,14
+CONTRARIAN,15,inverse_vol,mixed,recovery_not_decayed_36m,38
+DYNAMIC,5,equal,commodity,not_recovered_50pct_36m,13
 DYNAMIC,5,equal,equity_global_sector,decayed_50pct,1
-DYNAMIC,5,equal,geographic,recovery_not_decayed,2
-DYNAMIC,5,equal,leveraged_short,decayed_50pct,41
+DYNAMIC,5,equal,geographic,recovery_not_decayed_36m,2
+DYNAMIC,5,equal,leveraged_short,decayed_50pct,40
 DYNAMIC,5,equal,leveraged_short,no_drawdown,17
-DYNAMIC,5,equal,leveraged_short,not_recovered_50pct,59
-DYNAMIC,5,equal,leveraged_short,recovery_not_decayed,57
+DYNAMIC,5,equal,leveraged_short,not_recovered_50pct_36m,43
+DYNAMIC,5,equal,leveraged_short,not_recovered_50pct_censored,16
+DYNAMIC,5,equal,leveraged_short,recovery_not_decayed_36m,52
+DYNAMIC,5,equal,leveraged_short,recovery_not_decayed_censored,6
 DYNAMIC,5,equal,mixed,decayed_50pct,5
 DYNAMIC,5,equal,mixed,no_drawdown,3
-DYNAMIC,5,equal,mixed,not_recovered_50pct,7
-DYNAMIC,5,equal,mixed,recovery_not_decayed,5
+DYNAMIC,5,equal,mixed,not_recovered_50pct_36m,7
+DYNAMIC,5,equal,mixed,recovery_not_decayed_36m,5
 DYNAMIC,5,equal,thematic,decayed_50pct,1
-DYNAMIC,5,equal,thematic,recovery_not_decayed,2
-DYNAMIC,5,inverse_vol,commodity,not_recovered_50pct,11
-DYNAMIC,5,inverse_vol,commodity,recovery_not_decayed,3
+DYNAMIC,5,equal,thematic,recovery_not_decayed_36m,2
+DYNAMIC,5,inverse_vol,commodity,not_recovered_50pct_36m,11
+DYNAMIC,5,inverse_vol,commodity,recovery_not_decayed_36m,3
 DYNAMIC,5,inverse_vol,equity_global_sector,decayed_50pct,1
-DYNAMIC,5,inverse_vol,equity_global_sector,not_recovered_50pct,2
-DYNAMIC,5,inverse_vol,equity_global_sector,recovery_not_decayed,1
+DYNAMIC,5,inverse_vol,equity_global_sector,not_recovered_50pct_36m,2
+DYNAMIC,5,inverse_vol,equity_global_sector,recovery_not_decayed_36m,1
 DYNAMIC,5,inverse_vol,geographic,decayed_50pct,3
 DYNAMIC,5,inverse_vol,geographic,no_drawdown,1
-DYNAMIC,5,inverse_vol,geographic,recovery_not_decayed,6
+DYNAMIC,5,inverse_vol,geographic,recovery_not_decayed_36m,6
 DYNAMIC,5,inverse_vol,leveraged_short,decayed_50pct,30
 DYNAMIC,5,inverse_vol,leveraged_short,no_drawdown,17
-DYNAMIC,5,inverse_vol,leveraged_short,not_recovered_50pct,45
-DYNAMIC,5,inverse_vol,leveraged_short,recovery_not_decayed,48
+DYNAMIC,5,inverse_vol,leveraged_short,not_recovered_50pct_36m,29
+DYNAMIC,5,inverse_vol,leveraged_short,not_recovered_50pct_censored,16
+DYNAMIC,5,inverse_vol,leveraged_short,recovery_not_decayed_36m,41
+DYNAMIC,5,inverse_vol,leveraged_short,recovery_not_decayed_censored,7
 DYNAMIC,5,inverse_vol,mixed,decayed_50pct,8
-DYNAMIC,5,inverse_vol,mixed,no_drawdown,4
-DYNAMIC,5,inverse_vol,mixed,not_recovered_50pct,11
-DYNAMIC,5,inverse_vol,mixed,recovery_not_decayed,19
-DYNAMIC,5,inverse_vol,thematic,not_recovered_50pct,3
-DYNAMIC,10,equal,geographic,recovery_not_decayed,1
-DYNAMIC,10,equal,leveraged_short,decayed_50pct,36
+DYNAMIC,5,inverse_vol,mixed,no_drawdown,5
+DYNAMIC,5,inverse_vol,mixed,not_recovered_50pct_36m,11
+DYNAMIC,5,inverse_vol,mixed,recovery_not_decayed_36m,18
+DYNAMIC,5,inverse_vol,thematic,not_recovered_50pct_36m,3
+DYNAMIC,10,equal,geographic,recovery_not_decayed_36m,1
+DYNAMIC,10,equal,leveraged_short,decayed_50pct,35
 DYNAMIC,10,equal,leveraged_short,no_drawdown,16
-DYNAMIC,10,equal,leveraged_short,not_recovered_50pct,29
-DYNAMIC,10,equal,leveraged_short,recovery_not_decayed,56
+DYNAMIC,10,equal,leveraged_short,not_recovered_50pct_36m,22
+DYNAMIC,10,equal,leveraged_short,not_recovered_50pct_censored,7
+DYNAMIC,10,equal,leveraged_short,recovery_not_decayed_36m,49
+DYNAMIC,10,equal,leveraged_short,recovery_not_decayed_censored,8
 DYNAMIC,10,equal,mixed,decayed_50pct,18
-DYNAMIC,10,equal,mixed,no_drawdown,6
-DYNAMIC,10,equal,mixed,not_recovered_50pct,23
-DYNAMIC,10,equal,mixed,recovery_not_decayed,27
-DYNAMIC,10,equal,thematic,recovery_not_decayed,1
-DYNAMIC,10,inverse_vol,bond,recovery_not_decayed,1
-DYNAMIC,10,inverse_vol,commodity,not_recovered_50pct,2
-DYNAMIC,10,inverse_vol,commodity,recovery_not_decayed,3
+DYNAMIC,10,equal,mixed,no_drawdown,7
+DYNAMIC,10,equal,mixed,not_recovered_50pct_36m,23
+DYNAMIC,10,equal,mixed,recovery_not_decayed_36m,26
+DYNAMIC,10,equal,thematic,recovery_not_decayed_36m,1
+DYNAMIC,10,inverse_vol,bond,recovery_not_decayed_36m,1
+DYNAMIC,10,inverse_vol,commodity,not_recovered_50pct_36m,2
+DYNAMIC,10,inverse_vol,commodity,recovery_not_decayed_36m,3
 DYNAMIC,10,inverse_vol,equity_global_sector,decayed_50pct,1
-DYNAMIC,10,inverse_vol,equity_global_sector,not_recovered_50pct,1
-DYNAMIC,10,inverse_vol,equity_global_sector,recovery_not_decayed,2
+DYNAMIC,10,inverse_vol,equity_global_sector,not_recovered_50pct_36m,1
+DYNAMIC,10,inverse_vol,equity_global_sector,recovery_not_decayed_36m,2
 DYNAMIC,10,inverse_vol,geographic,decayed_50pct,2
-DYNAMIC,10,inverse_vol,geographic,not_recovered_50pct,1
-DYNAMIC,10,inverse_vol,geographic,recovery_not_decayed,5
+DYNAMIC,10,inverse_vol,geographic,not_recovered_50pct_36m,1
+DYNAMIC,10,inverse_vol,geographic,recovery_not_decayed_36m,5
 DYNAMIC,10,inverse_vol,leveraged_short,decayed_50pct,28
 DYNAMIC,10,inverse_vol,leveraged_short,no_drawdown,11
-DYNAMIC,10,inverse_vol,leveraged_short,not_recovered_50pct,24
-DYNAMIC,10,inverse_vol,leveraged_short,recovery_not_decayed,46
-DYNAMIC,10,inverse_vol,mixed,decayed_50pct,14
-DYNAMIC,10,inverse_vol,mixed,no_drawdown,14
-DYNAMIC,10,inverse_vol,mixed,not_recovered_50pct,17
-DYNAMIC,10,inverse_vol,mixed,recovery_not_decayed,39
-DYNAMIC,10,inverse_vol,thematic,recovery_not_decayed,2
-DYNAMIC,15,equal,commodity,recovery_not_decayed,1
-DYNAMIC,15,equal,equity_global_sector,recovery_not_decayed,1
-DYNAMIC,15,equal,geographic,recovery_not_decayed,1
-DYNAMIC,15,equal,leveraged_short,decayed_50pct,36
-DYNAMIC,15,equal,leveraged_short,no_drawdown,12
-DYNAMIC,15,equal,leveraged_short,not_recovered_50pct,18
-DYNAMIC,15,equal,leveraged_short,recovery_not_decayed,45
-DYNAMIC,15,equal,mixed,decayed_50pct,24
+DYNAMIC,10,inverse_vol,leveraged_short,not_recovered_50pct_36m,16
+DYNAMIC,10,inverse_vol,leveraged_short,not_recovered_50pct_censored,8
+DYNAMIC,10,inverse_vol,leveraged_short,recovery_not_decayed_36m,33
+DYNAMIC,10,inverse_vol,leveraged_short,recovery_not_decayed_censored,13
+DYNAMIC,10,inverse_vol,mixed,decayed_50pct,13
+DYNAMIC,10,inverse_vol,mixed,no_drawdown,15
+DYNAMIC,10,inverse_vol,mixed,not_recovered_50pct_36m,16
+DYNAMIC,10,inverse_vol,mixed,recovery_not_decayed_36m,40
+DYNAMIC,10,inverse_vol,thematic,recovery_not_decayed_36m,2
+DYNAMIC,15,equal,commodity,recovery_not_decayed_36m,1
+DYNAMIC,15,equal,equity_global_sector,recovery_not_decayed_36m,1
+DYNAMIC,15,equal,geographic,recovery_not_decayed_36m,1
+DYNAMIC,15,equal,leveraged_short,decayed_50pct,35
+DYNAMIC,15,equal,leveraged_short,no_drawdown,13
+DYNAMIC,15,equal,leveraged_short,not_recovered_50pct_36m,12
+DYNAMIC,15,equal,leveraged_short,not_recovered_50pct_censored,6
+DYNAMIC,15,equal,leveraged_short,recovery_not_decayed_36m,35
+DYNAMIC,15,equal,leveraged_short,recovery_not_decayed_censored,10
+DYNAMIC,15,equal,mixed,decayed_50pct,25
 DYNAMIC,15,equal,mixed,no_drawdown,11
-DYNAMIC,15,equal,mixed,not_recovered_50pct,11
-DYNAMIC,15,equal,mixed,recovery_not_decayed,53
-DYNAMIC,15,inverse_vol,bond,recovery_not_decayed,1
-DYNAMIC,15,inverse_vol,commodity,recovery_not_decayed,2
+DYNAMIC,15,equal,mixed,not_recovered_50pct_36m,9
+DYNAMIC,15,equal,mixed,recovery_not_decayed_36m,54
+DYNAMIC,15,inverse_vol,bond,recovery_not_decayed_36m,1
+DYNAMIC,15,inverse_vol,commodity,recovery_not_decayed_36m,2
 DYNAMIC,15,inverse_vol,equity_global_sector,decayed_50pct,1
-DYNAMIC,15,inverse_vol,equity_global_sector,not_recovered_50pct,1
-DYNAMIC,15,inverse_vol,equity_global_sector,recovery_not_decayed,4
-DYNAMIC,15,inverse_vol,geographic,recovery_not_decayed,3
+DYNAMIC,15,inverse_vol,equity_global_sector,not_recovered_50pct_36m,1
+DYNAMIC,15,inverse_vol,equity_global_sector,recovery_not_decayed_36m,4
+DYNAMIC,15,inverse_vol,geographic,recovery_not_decayed_36m,3
 DYNAMIC,15,inverse_vol,leveraged_short,decayed_50pct,22
 DYNAMIC,15,inverse_vol,leveraged_short,no_drawdown,5
-DYNAMIC,15,inverse_vol,leveraged_short,not_recovered_50pct,19
-DYNAMIC,15,inverse_vol,leveraged_short,recovery_not_decayed,38
+DYNAMIC,15,inverse_vol,leveraged_short,not_recovered_50pct_36m,8
+DYNAMIC,15,inverse_vol,leveraged_short,not_recovered_50pct_censored,10
+DYNAMIC,15,inverse_vol,leveraged_short,recovery_not_decayed_36m,25
+DYNAMIC,15,inverse_vol,leveraged_short,recovery_not_decayed_censored,14
 DYNAMIC,15,inverse_vol,mixed,decayed_50pct,26
 DYNAMIC,15,inverse_vol,mixed,no_drawdown,16
-DYNAMIC,15,inverse_vol,mixed,not_recovered_50pct,13
-DYNAMIC,15,inverse_vol,mixed,recovery_not_decayed,61
-DYNAMIC,15,inverse_vol,thematic,recovery_not_decayed,1
-DYNAMIC PLUS,5,equal,commodity,not_recovered_50pct,11
-DYNAMIC PLUS,5,equal,commodity,recovery_not_decayed,3
+DYNAMIC,15,inverse_vol,mixed,not_recovered_50pct_36m,12
+DYNAMIC,15,inverse_vol,mixed,not_recovered_50pct_censored,1
+DYNAMIC,15,inverse_vol,mixed,recovery_not_decayed_36m,61
+DYNAMIC,15,inverse_vol,thematic,recovery_not_decayed_36m,1
+DYNAMIC PLUS,5,equal,commodity,not_recovered_50pct_36m,11
+DYNAMIC PLUS,5,equal,commodity,recovery_not_decayed_36m,3
 DYNAMIC PLUS,5,equal,equity_global_sector,decayed_50pct,1
-DYNAMIC PLUS,5,equal,equity_global_sector,not_recovered_50pct,2
-DYNAMIC PLUS,5,equal,equity_global_sector,recovery_not_decayed,1
+DYNAMIC PLUS,5,equal,equity_global_sector,not_recovered_50pct_36m,2
+DYNAMIC PLUS,5,equal,equity_global_sector,recovery_not_decayed_36m,1
 DYNAMIC PLUS,5,equal,geographic,decayed_50pct,3
 DYNAMIC PLUS,5,equal,geographic,no_drawdown,1
-DYNAMIC PLUS,5,equal,geographic,recovery_not_decayed,6
+DYNAMIC PLUS,5,equal,geographic,recovery_not_decayed_36m,6
 DYNAMIC PLUS,5,equal,leveraged_short,decayed_50pct,30
 DYNAMIC PLUS,5,equal,leveraged_short,no_drawdown,17
-DYNAMIC PLUS,5,equal,leveraged_short,not_recovered_50pct,45
-DYNAMIC PLUS,5,equal,leveraged_short,recovery_not_decayed,48
+DYNAMIC PLUS,5,equal,leveraged_short,not_recovered_50pct_36m,29
+DYNAMIC PLUS,5,equal,leveraged_short,not_recovered_50pct_censored,16
+DYNAMIC PLUS,5,equal,leveraged_short,recovery_not_decayed_36m,41
+DYNAMIC PLUS,5,equal,leveraged_short,recovery_not_decayed_censored,7
 DYNAMIC PLUS,5,equal,mixed,decayed_50pct,8
-DYNAMIC PLUS,5,equal,mixed,no_drawdown,4
-DYNAMIC PLUS,5,equal,mixed,not_recovered_50pct,11
-DYNAMIC PLUS,5,equal,mixed,recovery_not_decayed,19
-DYNAMIC PLUS,5,equal,thematic,not_recovered_50pct,3
-DYNAMIC PLUS,5,inverse_vol,commodity,not_recovered_50pct,11
-DYNAMIC PLUS,5,inverse_vol,commodity,recovery_not_decayed,3
+DYNAMIC PLUS,5,equal,mixed,no_drawdown,5
+DYNAMIC PLUS,5,equal,mixed,not_recovered_50pct_36m,11
+DYNAMIC PLUS,5,equal,mixed,recovery_not_decayed_36m,18
+DYNAMIC PLUS,5,equal,thematic,not_recovered_50pct_36m,3
+DYNAMIC PLUS,5,inverse_vol,commodity,not_recovered_50pct_36m,11
+DYNAMIC PLUS,5,inverse_vol,commodity,recovery_not_decayed_36m,3
 DYNAMIC PLUS,5,inverse_vol,equity_global_sector,decayed_50pct,1
-DYNAMIC PLUS,5,inverse_vol,equity_global_sector,not_recovered_50pct,2
-DYNAMIC PLUS,5,inverse_vol,equity_global_sector,recovery_not_decayed,1
+DYNAMIC PLUS,5,inverse_vol,equity_global_sector,not_recovered_50pct_36m,2
+DYNAMIC PLUS,5,inverse_vol,equity_global_sector,recovery_not_decayed_36m,1
 DYNAMIC PLUS,5,inverse_vol,geographic,decayed_50pct,3
 DYNAMIC PLUS,5,inverse_vol,geographic,no_drawdown,1
-DYNAMIC PLUS,5,inverse_vol,geographic,recovery_not_decayed,6
+DYNAMIC PLUS,5,inverse_vol,geographic,recovery_not_decayed_36m,6
 DYNAMIC PLUS,5,inverse_vol,leveraged_short,decayed_50pct,30
 DYNAMIC PLUS,5,inverse_vol,leveraged_short,no_drawdown,17
-DYNAMIC PLUS,5,inverse_vol,leveraged_short,not_recovered_50pct,45
-DYNAMIC PLUS,5,inverse_vol,leveraged_short,recovery_not_decayed,48
+DYNAMIC PLUS,5,inverse_vol,leveraged_short,not_recovered_50pct_36m,29
+DYNAMIC PLUS,5,inverse_vol,leveraged_short,not_recovered_50pct_censored,16
+DYNAMIC PLUS,5,inverse_vol,leveraged_short,recovery_not_decayed_36m,41
+DYNAMIC PLUS,5,inverse_vol,leveraged_short,recovery_not_decayed_censored,7
 DYNAMIC PLUS,5,inverse_vol,mixed,decayed_50pct,8
-DYNAMIC PLUS,5,inverse_vol,mixed,no_drawdown,4
-DYNAMIC PLUS,5,inverse_vol,mixed,not_recovered_50pct,11
-DYNAMIC PLUS,5,inverse_vol,mixed,recovery_not_decayed,19
-DYNAMIC PLUS,5,inverse_vol,thematic,not_recovered_50pct,3
-DYNAMIC PLUS,10,equal,bond,recovery_not_decayed,1
-DYNAMIC PLUS,10,equal,commodity,not_recovered_50pct,2
-DYNAMIC PLUS,10,equal,commodity,recovery_not_decayed,3
+DYNAMIC PLUS,5,inverse_vol,mixed,no_drawdown,5
+DYNAMIC PLUS,5,inverse_vol,mixed,not_recovered_50pct_36m,11
+DYNAMIC PLUS,5,inverse_vol,mixed,recovery_not_decayed_36m,18
+DYNAMIC PLUS,5,inverse_vol,thematic,not_recovered_50pct_36m,3
+DYNAMIC PLUS,10,equal,bond,recovery_not_decayed_36m,1
+DYNAMIC PLUS,10,equal,commodity,not_recovered_50pct_36m,2
+DYNAMIC PLUS,10,equal,commodity,recovery_not_decayed_36m,3
 DYNAMIC PLUS,10,equal,equity_global_sector,decayed_50pct,1
-DYNAMIC PLUS,10,equal,equity_global_sector,not_recovered_50pct,1
-DYNAMIC PLUS,10,equal,equity_global_sector,recovery_not_decayed,2
+DYNAMIC PLUS,10,equal,equity_global_sector,not_recovered_50pct_36m,1
+DYNAMIC PLUS,10,equal,equity_global_sector,recovery_not_decayed_36m,2
 DYNAMIC PLUS,10,equal,geographic,decayed_50pct,2
-DYNAMIC PLUS,10,equal,geographic,not_recovered_50pct,1
-DYNAMIC PLUS,10,equal,geographic,recovery_not_decayed,5
+DYNAMIC PLUS,10,equal,geographic,not_recovered_50pct_36m,1
+DYNAMIC PLUS,10,equal,geographic,recovery_not_decayed_36m,5
 DYNAMIC PLUS,10,equal,leveraged_short,decayed_50pct,28
 DYNAMIC PLUS,10,equal,leveraged_short,no_drawdown,11
-DYNAMIC PLUS,10,equal,leveraged_short,not_recovered_50pct,24
-DYNAMIC PLUS,10,equal,leveraged_short,recovery_not_decayed,46
-DYNAMIC PLUS,10,equal,mixed,decayed_50pct,14
-DYNAMIC PLUS,10,equal,mixed,no_drawdown,14
-DYNAMIC PLUS,10,equal,mixed,not_recovered_50pct,17
-DYNAMIC PLUS,10,equal,mixed,recovery_not_decayed,39
-DYNAMIC PLUS,10,equal,thematic,recovery_not_decayed,2
-DYNAMIC PLUS,10,inverse_vol,bond,recovery_not_decayed,1
-DYNAMIC PLUS,10,inverse_vol,commodity,not_recovered_50pct,2
-DYNAMIC PLUS,10,inverse_vol,commodity,recovery_not_decayed,3
+DYNAMIC PLUS,10,equal,leveraged_short,not_recovered_50pct_36m,16
+DYNAMIC PLUS,10,equal,leveraged_short,not_recovered_50pct_censored,8
+DYNAMIC PLUS,10,equal,leveraged_short,recovery_not_decayed_36m,33
+DYNAMIC PLUS,10,equal,leveraged_short,recovery_not_decayed_censored,13
+DYNAMIC PLUS,10,equal,mixed,decayed_50pct,13
+DYNAMIC PLUS,10,equal,mixed,no_drawdown,15
+DYNAMIC PLUS,10,equal,mixed,not_recovered_50pct_36m,16
+DYNAMIC PLUS,10,equal,mixed,recovery_not_decayed_36m,40
+DYNAMIC PLUS,10,equal,thematic,recovery_not_decayed_36m,2
+DYNAMIC PLUS,10,inverse_vol,bond,recovery_not_decayed_36m,1
+DYNAMIC PLUS,10,inverse_vol,commodity,not_recovered_50pct_36m,2
+DYNAMIC PLUS,10,inverse_vol,commodity,recovery_not_decayed_36m,3
 DYNAMIC PLUS,10,inverse_vol,equity_global_sector,decayed_50pct,1
-DYNAMIC PLUS,10,inverse_vol,equity_global_sector,not_recovered_50pct,1
-DYNAMIC PLUS,10,inverse_vol,equity_global_sector,recovery_not_decayed,2
+DYNAMIC PLUS,10,inverse_vol,equity_global_sector,not_recovered_50pct_36m,1
+DYNAMIC PLUS,10,inverse_vol,equity_global_sector,recovery_not_decayed_36m,2
 DYNAMIC PLUS,10,inverse_vol,geographic,decayed_50pct,2
-DYNAMIC PLUS,10,inverse_vol,geographic,not_recovered_50pct,1
-DYNAMIC PLUS,10,inverse_vol,geographic,recovery_not_decayed,5
+DYNAMIC PLUS,10,inverse_vol,geographic,not_recovered_50pct_36m,1
+DYNAMIC PLUS,10,inverse_vol,geographic,recovery_not_decayed_36m,5
 DYNAMIC PLUS,10,inverse_vol,leveraged_short,decayed_50pct,28
 DYNAMIC PLUS,10,inverse_vol,leveraged_short,no_drawdown,11
-DYNAMIC PLUS,10,inverse_vol,leveraged_short,not_recovered_50pct,24
-DYNAMIC PLUS,10,inverse_vol,leveraged_short,recovery_not_decayed,46
-DYNAMIC PLUS,10,inverse_vol,mixed,decayed_50pct,14
-DYNAMIC PLUS,10,inverse_vol,mixed,no_drawdown,14
-DYNAMIC PLUS,10,inverse_vol,mixed,not_recovered_50pct,17
-DYNAMIC PLUS,10,inverse_vol,mixed,recovery_not_decayed,39
-DYNAMIC PLUS,10,inverse_vol,thematic,recovery_not_decayed,2
-DYNAMIC PLUS,15,equal,bond,recovery_not_decayed,1
-DYNAMIC PLUS,15,equal,commodity,recovery_not_decayed,2
+DYNAMIC PLUS,10,inverse_vol,leveraged_short,not_recovered_50pct_36m,16
+DYNAMIC PLUS,10,inverse_vol,leveraged_short,not_recovered_50pct_censored,8
+DYNAMIC PLUS,10,inverse_vol,leveraged_short,recovery_not_decayed_36m,33
+DYNAMIC PLUS,10,inverse_vol,leveraged_short,recovery_not_decayed_censored,13
+DYNAMIC PLUS,10,inverse_vol,mixed,decayed_50pct,13
+DYNAMIC PLUS,10,inverse_vol,mixed,no_drawdown,15
+DYNAMIC PLUS,10,inverse_vol,mixed,not_recovered_50pct_36m,16
+DYNAMIC PLUS,10,inverse_vol,mixed,recovery_not_decayed_36m,40
+DYNAMIC PLUS,10,inverse_vol,thematic,recovery_not_decayed_36m,2
+DYNAMIC PLUS,15,equal,bond,recovery_not_decayed_36m,1
+DYNAMIC PLUS,15,equal,commodity,recovery_not_decayed_36m,2
 DYNAMIC PLUS,15,equal,equity_global_sector,decayed_50pct,1
-DYNAMIC PLUS,15,equal,equity_global_sector,not_recovered_50pct,1
-DYNAMIC PLUS,15,equal,equity_global_sector,recovery_not_decayed,4
-DYNAMIC PLUS,15,equal,geographic,recovery_not_decayed,3
+DYNAMIC PLUS,15,equal,equity_global_sector,not_recovered_50pct_36m,1
+DYNAMIC PLUS,15,equal,equity_global_sector,recovery_not_decayed_36m,4
+DYNAMIC PLUS,15,equal,geographic,recovery_not_decayed_36m,3
 DYNAMIC PLUS,15,equal,leveraged_short,decayed_50pct,22
 DYNAMIC PLUS,15,equal,leveraged_short,no_drawdown,5
-DYNAMIC PLUS,15,equal,leveraged_short,not_recovered_50pct,19
-DYNAMIC PLUS,15,equal,leveraged_short,recovery_not_decayed,38
+DYNAMIC PLUS,15,equal,leveraged_short,not_recovered_50pct_36m,8
+DYNAMIC PLUS,15,equal,leveraged_short,not_recovered_50pct_censored,10
+DYNAMIC PLUS,15,equal,leveraged_short,recovery_not_decayed_36m,25
+DYNAMIC PLUS,15,equal,leveraged_short,recovery_not_decayed_censored,14
 DYNAMIC PLUS,15,equal,mixed,decayed_50pct,26
 DYNAMIC PLUS,15,equal,mixed,no_drawdown,16
-DYNAMIC PLUS,15,equal,mixed,not_recovered_50pct,13
-DYNAMIC PLUS,15,equal,mixed,recovery_not_decayed,61
-DYNAMIC PLUS,15,equal,thematic,recovery_not_decayed,1
-DYNAMIC PLUS,15,inverse_vol,bond,recovery_not_decayed,1
-DYNAMIC PLUS,15,inverse_vol,commodity,recovery_not_decayed,2
+DYNAMIC PLUS,15,equal,mixed,not_recovered_50pct_36m,12
+DYNAMIC PLUS,15,equal,mixed,not_recovered_50pct_censored,1
+DYNAMIC PLUS,15,equal,mixed,recovery_not_decayed_36m,61
+DYNAMIC PLUS,15,equal,thematic,recovery_not_decayed_36m,1
+DYNAMIC PLUS,15,inverse_vol,bond,recovery_not_decayed_36m,1
+DYNAMIC PLUS,15,inverse_vol,commodity,recovery_not_decayed_36m,2
 DYNAMIC PLUS,15,inverse_vol,equity_global_sector,decayed_50pct,1
-DYNAMIC PLUS,15,inverse_vol,equity_global_sector,not_recovered_50pct,1
-DYNAMIC PLUS,15,inverse_vol,equity_global_sector,recovery_not_decayed,4
-DYNAMIC PLUS,15,inverse_vol,geographic,recovery_not_decayed,3
+DYNAMIC PLUS,15,inverse_vol,equity_global_sector,not_recovered_50pct_36m,1
+DYNAMIC PLUS,15,inverse_vol,equity_global_sector,recovery_not_decayed_36m,4
+DYNAMIC PLUS,15,inverse_vol,geographic,recovery_not_decayed_36m,3
 DYNAMIC PLUS,15,inverse_vol,leveraged_short,decayed_50pct,22
 DYNAMIC PLUS,15,inverse_vol,leveraged_short,no_drawdown,5
-DYNAMIC PLUS,15,inverse_vol,leveraged_short,not_recovered_50pct,19
-DYNAMIC PLUS,15,inverse_vol,leveraged_short,recovery_not_decayed,38
+DYNAMIC PLUS,15,inverse_vol,leveraged_short,not_recovered_50pct_36m,8
+DYNAMIC PLUS,15,inverse_vol,leveraged_short,not_recovered_50pct_censored,10
+DYNAMIC PLUS,15,inverse_vol,leveraged_short,recovery_not_decayed_36m,25
+DYNAMIC PLUS,15,inverse_vol,leveraged_short,recovery_not_decayed_censored,14
 DYNAMIC PLUS,15,inverse_vol,mixed,decayed_50pct,26
 DYNAMIC PLUS,15,inverse_vol,mixed,no_drawdown,16
-DYNAMIC PLUS,15,inverse_vol,mixed,not_recovered_50pct,13
-DYNAMIC PLUS,15,inverse_vol,mixed,recovery_not_decayed,61
-DYNAMIC PLUS,15,inverse_vol,thematic,recovery_not_decayed,1
-MOMENTUM,5,equal,bond,recovery_not_decayed,1
-MOMENTUM,5,equal,commodity,not_recovered_50pct,13
+DYNAMIC PLUS,15,inverse_vol,mixed,not_recovered_50pct_36m,12
+DYNAMIC PLUS,15,inverse_vol,mixed,not_recovered_50pct_censored,1
+DYNAMIC PLUS,15,inverse_vol,mixed,recovery_not_decayed_36m,61
+DYNAMIC PLUS,15,inverse_vol,thematic,recovery_not_decayed_36m,1
+MOMENTUM,5,equal,bond,recovery_not_decayed_36m,1
+MOMENTUM,5,equal,commodity,not_recovered_50pct_36m,13
 MOMENTUM,5,equal,equity_global_sector,decayed_50pct,1
-MOMENTUM,5,equal,leveraged_short,decayed_50pct,32
+MOMENTUM,5,equal,leveraged_short,decayed_50pct,31
 MOMENTUM,5,equal,leveraged_short,no_drawdown,13
-MOMENTUM,5,equal,leveraged_short,not_recovered_50pct,75
-MOMENTUM,5,equal,leveraged_short,recovery_not_decayed,54
+MOMENTUM,5,equal,leveraged_short,not_recovered_50pct_36m,58
+MOMENTUM,5,equal,leveraged_short,not_recovered_50pct_censored,17
+MOMENTUM,5,equal,leveraged_short,recovery_not_decayed_36m,49
+MOMENTUM,5,equal,leveraged_short,recovery_not_decayed_censored,6
 MOMENTUM,5,equal,mixed,decayed_50pct,5
 MOMENTUM,5,equal,mixed,no_drawdown,1
-MOMENTUM,5,equal,mixed,not_recovered_50pct,8
-MOMENTUM,5,equal,mixed,recovery_not_decayed,7
+MOMENTUM,5,equal,mixed,not_recovered_50pct_36m,8
+MOMENTUM,5,equal,mixed,recovery_not_decayed_36m,7
 MOMENTUM,5,equal,thematic,decayed_50pct,1
-MOMENTUM,5,equal,thematic,recovery_not_decayed,2
-MOMENTUM,5,inverse_vol,commodity,not_recovered_50pct,11
-MOMENTUM,5,inverse_vol,commodity,recovery_not_decayed,3
+MOMENTUM,5,equal,thematic,recovery_not_decayed_36m,2
+MOMENTUM,5,inverse_vol,commodity,not_recovered_50pct_36m,11
+MOMENTUM,5,inverse_vol,commodity,recovery_not_decayed_36m,3
 MOMENTUM,5,inverse_vol,equity_global_sector,decayed_50pct,1
-MOMENTUM,5,inverse_vol,equity_global_sector,not_recovered_50pct,3
-MOMENTUM,5,inverse_vol,equity_global_sector,recovery_not_decayed,2
+MOMENTUM,5,inverse_vol,equity_global_sector,not_recovered_50pct_36m,3
+MOMENTUM,5,inverse_vol,equity_global_sector,recovery_not_decayed_36m,2
 MOMENTUM,5,inverse_vol,geographic,decayed_50pct,3
-MOMENTUM,5,inverse_vol,geographic,recovery_not_decayed,2
+MOMENTUM,5,inverse_vol,geographic,recovery_not_decayed_36m,2
 MOMENTUM,5,inverse_vol,leveraged_short,decayed_50pct,21
 MOMENTUM,5,inverse_vol,leveraged_short,no_drawdown,14
-MOMENTUM,5,inverse_vol,leveraged_short,not_recovered_50pct,59
-MOMENTUM,5,inverse_vol,leveraged_short,recovery_not_decayed,48
-MOMENTUM,5,inverse_vol,mixed,decayed_50pct,7
-MOMENTUM,5,inverse_vol,mixed,no_drawdown,2
-MOMENTUM,5,inverse_vol,mixed,not_recovered_50pct,14
-MOMENTUM,5,inverse_vol,mixed,recovery_not_decayed,20
-MOMENTUM,5,inverse_vol,thematic,not_recovered_50pct,3
-MOMENTUM,10,equal,bond,decayed_50pct,1
-MOMENTUM,10,equal,commodity,not_recovered_50pct,1
+MOMENTUM,5,inverse_vol,leveraged_short,not_recovered_50pct_36m,42
+MOMENTUM,5,inverse_vol,leveraged_short,not_recovered_50pct_censored,17
+MOMENTUM,5,inverse_vol,leveraged_short,recovery_not_decayed_36m,42
+MOMENTUM,5,inverse_vol,leveraged_short,recovery_not_decayed_censored,6
+MOMENTUM,5,inverse_vol,mixed,decayed_50pct,8
+MOMENTUM,5,inverse_vol,mixed,no_drawdown,3
+MOMENTUM,5,inverse_vol,mixed,not_recovered_50pct_36m,13
+MOMENTUM,5,inverse_vol,mixed,recovery_not_decayed_36m,19
+MOMENTUM,5,inverse_vol,thematic,not_recovered_50pct_36m,3
+MOMENTUM,10,equal,bond,recovery_not_decayed_36m,1
+MOMENTUM,10,equal,commodity,not_recovered_50pct_36m,1
 MOMENTUM,10,equal,leveraged_short,decayed_50pct,31
 MOMENTUM,10,equal,leveraged_short,no_drawdown,14
-MOMENTUM,10,equal,leveraged_short,not_recovered_50pct,43
-MOMENTUM,10,equal,leveraged_short,recovery_not_decayed,46
-MOMENTUM,10,equal,mixed,decayed_50pct,18
-MOMENTUM,10,equal,mixed,no_drawdown,2
-MOMENTUM,10,equal,mixed,not_recovered_50pct,26
-MOMENTUM,10,equal,mixed,recovery_not_decayed,30
-MOMENTUM,10,equal,thematic,recovery_not_decayed,1
-MOMENTUM,10,inverse_vol,bond,recovery_not_decayed,2
-MOMENTUM,10,inverse_vol,commodity,not_recovered_50pct,3
-MOMENTUM,10,inverse_vol,commodity,recovery_not_decayed,4
+MOMENTUM,10,equal,leveraged_short,not_recovered_50pct_36m,35
+MOMENTUM,10,equal,leveraged_short,not_recovered_50pct_censored,8
+MOMENTUM,10,equal,leveraged_short,recovery_not_decayed_36m,39
+MOMENTUM,10,equal,leveraged_short,recovery_not_decayed_censored,7
+MOMENTUM,10,equal,mixed,decayed_50pct,17
+MOMENTUM,10,equal,mixed,no_drawdown,4
+MOMENTUM,10,equal,mixed,not_recovered_50pct_36m,26
+MOMENTUM,10,equal,mixed,recovery_not_decayed_36m,29
+MOMENTUM,10,equal,thematic,recovery_not_decayed_36m,1
+MOMENTUM,10,inverse_vol,bond,recovery_not_decayed_36m,2
+MOMENTUM,10,inverse_vol,commodity,not_recovered_50pct_36m,3
+MOMENTUM,10,inverse_vol,commodity,recovery_not_decayed_36m,4
 MOMENTUM,10,inverse_vol,equity_global_sector,decayed_50pct,1
-MOMENTUM,10,inverse_vol,equity_global_sector,not_recovered_50pct,1
-MOMENTUM,10,inverse_vol,equity_global_sector,recovery_not_decayed,2
+MOMENTUM,10,inverse_vol,equity_global_sector,not_recovered_50pct_36m,1
+MOMENTUM,10,inverse_vol,equity_global_sector,recovery_not_decayed_36m,2
 MOMENTUM,10,inverse_vol,geographic,decayed_50pct,2
-MOMENTUM,10,inverse_vol,geographic,not_recovered_50pct,1
-MOMENTUM,10,inverse_vol,geographic,recovery_not_decayed,1
+MOMENTUM,10,inverse_vol,geographic,not_recovered_50pct_36m,1
+MOMENTUM,10,inverse_vol,geographic,recovery_not_decayed_36m,1
 MOMENTUM,10,inverse_vol,leveraged_short,decayed_50pct,26
 MOMENTUM,10,inverse_vol,leveraged_short,no_drawdown,9
-MOMENTUM,10,inverse_vol,leveraged_short,not_recovered_50pct,40
-MOMENTUM,10,inverse_vol,leveraged_short,recovery_not_decayed,43
-MOMENTUM,10,inverse_vol,mixed,decayed_50pct,11
-MOMENTUM,10,inverse_vol,mixed,no_drawdown,9
-MOMENTUM,10,inverse_vol,mixed,not_recovered_50pct,18
-MOMENTUM,10,inverse_vol,mixed,recovery_not_decayed,38
-MOMENTUM,10,inverse_vol,thematic,recovery_not_decayed,2
-MOMENTUM,15,equal,bond,recovery_not_decayed,1
-MOMENTUM,15,equal,commodity,not_recovered_50pct,1
-MOMENTUM,15,equal,commodity,recovery_not_decayed,1
-MOMENTUM,15,equal,equity_global_sector,recovery_not_decayed,1
-MOMENTUM,15,equal,leveraged_short,decayed_50pct,34
-MOMENTUM,15,equal,leveraged_short,no_drawdown,12
-MOMENTUM,15,equal,leveraged_short,not_recovered_50pct,26
-MOMENTUM,15,equal,leveraged_short,recovery_not_decayed,38
-MOMENTUM,15,equal,mixed,decayed_50pct,24
+MOMENTUM,10,inverse_vol,leveraged_short,not_recovered_50pct_36m,31
+MOMENTUM,10,inverse_vol,leveraged_short,not_recovered_50pct_censored,9
+MOMENTUM,10,inverse_vol,leveraged_short,recovery_not_decayed_36m,32
+MOMENTUM,10,inverse_vol,leveraged_short,recovery_not_decayed_censored,11
+MOMENTUM,10,inverse_vol,mixed,decayed_50pct,10
+MOMENTUM,10,inverse_vol,mixed,no_drawdown,10
+MOMENTUM,10,inverse_vol,mixed,not_recovered_50pct_36m,17
+MOMENTUM,10,inverse_vol,mixed,recovery_not_decayed_36m,39
+MOMENTUM,10,inverse_vol,thematic,recovery_not_decayed_36m,2
+MOMENTUM,15,equal,bond,recovery_not_decayed_36m,1
+MOMENTUM,15,equal,commodity,not_recovered_50pct_36m,1
+MOMENTUM,15,equal,commodity,recovery_not_decayed_36m,1
+MOMENTUM,15,equal,equity_global_sector,recovery_not_decayed_36m,1
+MOMENTUM,15,equal,leveraged_short,decayed_50pct,33
+MOMENTUM,15,equal,leveraged_short,no_drawdown,13
+MOMENTUM,15,equal,leveraged_short,not_recovered_50pct_36m,19
+MOMENTUM,15,equal,leveraged_short,not_recovered_50pct_censored,7
+MOMENTUM,15,equal,leveraged_short,recovery_not_decayed_36m,29
+MOMENTUM,15,equal,leveraged_short,recovery_not_decayed_censored,9
+MOMENTUM,15,equal,mixed,decayed_50pct,25
 MOMENTUM,15,equal,mixed,no_drawdown,5
-MOMENTUM,15,equal,mixed,not_recovered_50pct,13
-MOMENTUM,15,equal,mixed,recovery_not_decayed,57
-MOMENTUM,15,inverse_vol,bond,recovery_not_decayed,1
-MOMENTUM,15,inverse_vol,commodity,not_recovered_50pct,2
-MOMENTUM,15,inverse_vol,commodity,recovery_not_decayed,2
+MOMENTUM,15,equal,mixed,not_recovered_50pct_36m,11
+MOMENTUM,15,equal,mixed,recovery_not_decayed_36m,58
+MOMENTUM,15,inverse_vol,bond,recovery_not_decayed_36m,1
+MOMENTUM,15,inverse_vol,commodity,not_recovered_50pct_36m,2
+MOMENTUM,15,inverse_vol,commodity,recovery_not_decayed_36m,2
 MOMENTUM,15,inverse_vol,equity_global_sector,decayed_50pct,1
-MOMENTUM,15,inverse_vol,equity_global_sector,not_recovered_50pct,1
-MOMENTUM,15,inverse_vol,equity_global_sector,recovery_not_decayed,4
-MOMENTUM,15,inverse_vol,geographic,recovery_not_decayed,1
+MOMENTUM,15,inverse_vol,equity_global_sector,not_recovered_50pct_36m,1
+MOMENTUM,15,inverse_vol,equity_global_sector,recovery_not_decayed_36m,4
+MOMENTUM,15,inverse_vol,geographic,recovery_not_decayed_36m,1
 MOMENTUM,15,inverse_vol,leveraged_short,decayed_50pct,20
 MOMENTUM,15,inverse_vol,leveraged_short,no_drawdown,8
-MOMENTUM,15,inverse_vol,leveraged_short,not_recovered_50pct,27
-MOMENTUM,15,inverse_vol,leveraged_short,recovery_not_decayed,33
+MOMENTUM,15,inverse_vol,leveraged_short,not_recovered_50pct_36m,15
+MOMENTUM,15,inverse_vol,leveraged_short,not_recovered_50pct_censored,11
+MOMENTUM,15,inverse_vol,leveraged_short,recovery_not_decayed_36m,22
+MOMENTUM,15,inverse_vol,leveraged_short,recovery_not_decayed_censored,12
 MOMENTUM,15,inverse_vol,mixed,decayed_50pct,22
 MOMENTUM,15,inverse_vol,mixed,no_drawdown,10
-MOMENTUM,15,inverse_vol,mixed,not_recovered_50pct,14
-MOMENTUM,15,inverse_vol,mixed,recovery_not_decayed,66
-MOMENTUM,15,inverse_vol,thematic,recovery_not_decayed,1
+MOMENTUM,15,inverse_vol,mixed,not_recovered_50pct_36m,13
+MOMENTUM,15,inverse_vol,mixed,not_recovered_50pct_censored,1
+MOMENTUM,15,inverse_vol,mixed,recovery_not_decayed_36m,66
+MOMENTUM,15,inverse_vol,thematic,recovery_not_decayed_36m,1

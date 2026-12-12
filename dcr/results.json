@@ -1,11 +1,12 @@
 {
   "model": "DCR v1.1",
   "mode": "quick",
-  "generated_at": "2026-12-12T01:28:03.663558+00:00",
+  "generated_at": "2026-12-12T18:03:53.092409+00:00",
   "requested_years": 1,
   "data_start": "2023-12-31",
   "data_end": "2026-11-30",
   "downloaded_tickers": [
+    "ACWI",
     "100EUA.MI",
     "1GIS.L",
     "1MCS.L",
@@ -42,7 +43,6 @@
     "35AI.DE",
     "36B1.DE",
     "36B3.DE",
-    "ACWI",
     "36B4.DE",
     "36B5.DE",
     "36B6.DE",
