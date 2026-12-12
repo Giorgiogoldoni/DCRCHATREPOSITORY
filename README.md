@@ -19,9 +19,10 @@ Paniere iniziale modificabile in `universe.csv`: ETF UCITS europei globali, regi
 
 ## Simulazioni rapide
 Il workflow offre tre modalità selezionabili da **Actions → DCR Backtest → Run workflow**:
-- `quick`: ultimi 3 anni (predefinita, per controlli veloci).
-- `standard`: ultimi 5 anni.
-- `full`: dal 2005, se i dati sono disponibili.
+- `quick`: ultimo 1 anno (test rapido).
+- `standard`: ultimi 3 anni.
+- `full`: ultimi 5 anni.
+- `history`: dal 2005, se i dati sono disponibili.
 
 Le modalità brevi riducono il download e il tempo di calcolo. Ogni esecuzione genera `dcr/results.json` e `dcr/report.md`.
 
