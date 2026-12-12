@@ -27,7 +27,7 @@ def category(name, asset=""):
     if any(x in s for x in ["country","msci ","ftse ","dax","cac ","ibex","nikkei","hang seng","china","india","japan","taiwan","korea","brazil","mexico","poland","italy","germany","france","spain","australia","singapore","south africa","turkey","europe 600","em latin","frontier","emerging markets","developed markets"]): return "geographic"
     if any(x in s for x in ["clean energy","energy transition","solar","wind","hydrogen","electric vehicle","battery","robot","automation","artificial intelligence","artificial intel","cloud","cyber","semiconductor","digitalisation","biotech","health innovation","water","defence","aerospace","space","gaming","metaverse","blockchain","infrastructure","nuclear","uranium"]): return "thematic"
     if any(x in s for x in ["momentum","value","quality","minimum volatility","min volatility","dividend","small cap","small-cap","equal weight","multifactor","multi factor","factor"]): return "factor"
-    if asset=="bond" or any(x in s for x in ["bond","treasury","government","corporate","high yield","aggregate","duration","floating rate"]): return "bond"
+    if any(x in s for x in ["overnight","ultrashort","ultra-short","money market","monetary","cash"]): return "monetary"\n    if asset=="bond" or any(x in s for x in ["bond","treasury","government","corporate","high yield","aggregate","duration","floating rate"]): return "bond"
     if asset=="commodity" or any(x in s for x in ["gold","silver","platinum","palladium","crude","oil","natural gas","commodity","copper","wheat","corn","broad basket"]): return "commodity"
     if asset=="leva_short": return "leveraged_short"
     return "equity_global_sector"
@@ -43,7 +43,7 @@ def main():
     def add(ticker,name,isin="",ptype="ETF",asset="",leveraged=False,source="",ter=.002,cat=None):
         ticker=str(ticker or "").strip()
         if not ticker or ticker.lower() in ("nan","none") or "." not in ticker: return
-        rec={"ticker":ticker,"name":str(name or ticker).strip(),"category":cat or category(name,asset),
+        rec={"ticker":ticker,"name":str(name or ticker).strip(),"category":cat or ("leveraged_short" if (asset=="leva_short" or INVERSE.search(str(name or ""))) else "leveraged_long" if leveraged else category(name,asset)),
              "ter":float(ter or .002),"isin":str(isin or ""),"product_type":str(ptype or "ETF"),
              "asset_class":str(asset or ""),"leveraged":bool(leveraged),"source":source}
         old=selected.get(ticker)
@@ -64,7 +64,7 @@ def main():
         add(t,x.get("name"),"", "ETP" if "MATERIE" in str(x.get("classification","")) else "ETF",
             "commodity" if "MATERIE" in str(x.get("classification","")) else "leva_short",
             x.get("leveraged") or x.get("short"),"SNIPERCHATGPT",
-            cat=("leveraged_short" if x.get("short") or x.get("leveraged") else "commodity"))
+            cat=("leveraged_short" if x.get("short") or x.get("classification")=="LEVA_SHORT" else "leveraged_long" if x.get("leveraged") or x.get("classification")=="LEVA_LONG" else "commodity_leveraged" if "LEVA" in str(x.get("classification","")) else "commodity"))
     # Geografia UCITS country candidates: add only when the ISIN exists in CORE, so the exact Yahoo listing is known.
     country_rows=list(csv.DictReader(io.StringIO(get(URLS["geo_country"]))))
     geo_added=0
