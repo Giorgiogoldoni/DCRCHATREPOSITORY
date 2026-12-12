@@ -1,5 +1,4 @@
 ticker,name,category,product_type,first_price,last_price,monthly_observations,eligible_36m
-ACWI,MSCI ACWI benchmark,benchmark,BENCHMARK,2008-03-31,2026-11-30,225,True
 100EUA.MI,UBS FTSE 100 UCITS ETF GBP dis,geographic,ETF,2013-02-28,2026-11-30,160,True
 1GIS.L,WisdomTree Gilts 10Y 1x Daily Short,leveraged_short,ETF,2017-12-31,2026-11-30,108,True
 1MCS.L,WisdomTree FTSE 250 1x Daily Short,leveraged_short,ETF,2013-07-31,2026-11-30,161,True
@@ -37,7 +36,7 @@ ACWI,MSCI ACWI benchmark,benchmark,BENCHMARK,2008-03-31,2026-11-30,225,True
 33GI.DE,ISHSVIBD33TEOC EOD,equity_global_sector,ETF,2024-11-30,2026-11-30,25,False
 34GI.DE,ISHSVIBD34TEOC EOD,equity_global_sector,ETF,2024-11-30,2026-11-30,25,False
 35AI.DE,ISHS2-IBD35TCE EOD,equity_global_sector,ETF,2025-11-30,2026-11-30,13,False
-36B1.DE,ISHSII-J.A.DLEMB.ETF  DLD,equity_global_sector,ETF,2018-09-30,2026-11-30,99,True
+36B1.DE,ISHSII-J.A.DLEMB.ETF  DLD,equity_global_sector,ETF,,,0,False
 36B3.DE,ISHSII-MSCI EUR.SRI EODIS,geographic,ETF,2019-03-31,2026-11-30,93,True
 36B4.DE,ISHSIV-MSCI JAPAN SRI DL,geographic,ETF,2019-03-31,2026-11-30,93,True
 36B5.DE,ISHSIV-MSCI EM SRI DLDIS,geographic,ETF,2019-03-31,2026-11-30,93,True
