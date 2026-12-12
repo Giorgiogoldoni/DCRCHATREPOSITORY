@@ -1,5 +1,12 @@
 name: DCR Backtest
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/dcr-backtest.yml'
+      - 'dcr/**'
+      - 'universe.csv'
+      - 'requirements.txt'
   workflow_dispatch:
     inputs:
       period:
