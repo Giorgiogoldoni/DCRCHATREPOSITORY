@@ -36,6 +36,9 @@ def main():
         px=raw[["Close"]] if "Close" in raw else raw.to_frame()
         px.columns=[tickers[0]]
     px=px.sort_index().resample("ME").last().dropna(axis=1,how="all")
+    # Exclude current incomplete month, which resample labels at month-end.
+    current_month=pd.Timestamp.today().to_period("M")
+    px=px[px.index.to_period("M") < current_month]
     if "ACWI" not in px: raise RuntimeError("Benchmark ACWI non disponibile.")
     rets=px.pct_change()
     mom=px.shift(1).pct_change(11)
