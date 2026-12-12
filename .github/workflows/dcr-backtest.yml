@@ -11,6 +11,7 @@ on:
           - quick
           - standard
           - full
+          - history
   schedule:
     - cron: "30 20 1 * *"
 permissions:
