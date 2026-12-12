@@ -1,5 +1,5 @@
 from pathlib import Path
-import json, time, urllib.request
+import time
 import numpy as np
 import pandas as pd
 import yfinance as yf
@@ -8,6 +8,7 @@ ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/"dcr"
 COST_BPS=10
 BATCH=40
+MAX_HORIZON=36
 
 def download_monthly(tickers):
     frames=[]; failed=[]
@@ -36,10 +37,55 @@ def download_monthly(tickers):
     px=px[px.index.to_period("M")<pd.Timestamp.today().to_period("M")]
     return px,sorted(set(failed))
 
+def recovery_event(path):
+    # Wealth path after entry; reference price at entry is 1.0.
+    items=sorted((int(h),float(v)) for h,v in path.items() if pd.notna(v))
+    if not items: return {"status":"insufficient_followup","observed_horizon":0}
+    hs=np.array([x[0] for x in items]); vals=np.array([x[1] for x in items])
+    ti=int(np.argmin(vals)); trough=float(vals[ti]); th=int(hs[ti])
+    out={"observed_horizon":int(hs[-1]),"trough_month":th,"trough_value":trough,
+         "drawdown_pct":trough-1,"recovery50_level":None,"recovery50_month":None,
+         "peak_month":None,"peak_value":None,"recovery_gain_pct":None,
+         "decay50_level":None,"decay_month":None,
+         "months_trough_to_recovery50":None,"months_trough_to_peak":None,
+         "months_peak_to_decay":None,"months_trough_to_decay":None,
+         "months_entry_to_recovery50":None,"months_entry_to_decay":None}
+    if trough>=1:
+        out["status"]="no_drawdown"; return out
+    # 100 -> 40: recovery starts at 40; halfway-loss confirmation is 70.
+    confirm=trough+(1-trough)*0.5
+    out["recovery50_level"]=confirm
+    ix=np.where((hs>th)&(vals>=confirm))[0]
+    if not len(ix):
+        out["status"]="not_recovered_50pct"; return out
+    ch=int(hs[ix[0]])
+    out["recovery50_month"]=ch
+    out["months_trough_to_recovery50"]=ch-th
+    out["months_entry_to_recovery50"]=ch
+    pi=ti+int(np.argmax(vals[ti:]))
+    peak=float(vals[pi]); ph=int(hs[pi])
+    out["peak_month"]=ph; out["peak_value"]=peak
+    out["recovery_gain_pct"]=peak/trough-1 if trough>0 else None
+    out["months_trough_to_peak"]=ph-th
+    # Decay is triggered after the peak when half of the rebound from trough is surrendered.
+    decay=trough+(peak-trough)*0.5
+    out["decay50_level"]=decay
+    out["months_trough_to_decay"]=None
+    dx=np.where((hs>ph)&(vals<=decay))[0]
+    if len(dx):
+        dh=int(hs[dx[0]])
+        out["decay_month"]=dh
+        out["months_peak_to_decay"]=dh-ph
+        out["months_trough_to_decay"]=dh-th
+        out["months_entry_to_decay"]=dh
+        out["status"]="decayed_50pct"
+    else:
+        out["status"]="recovery_not_decayed"
+    return out
+
 def main():
     u=pd.read_csv(ROOT/"universe.csv").drop_duplicates("ticker").fillna("")
-    tickers=u.ticker.tolist()
-    px,failed=download_monthly(tickers)
+    px,failed=download_monthly(u.ticker.tolist())
     if "ACWI" not in px: raise RuntimeError("ACWI benchmark unavailable")
     ret=px.pct_change()
     mom=px.shift(1).pct_change(11)
@@ -50,8 +96,7 @@ def main():
     meta=u.set_index("ticker")
     ter=meta.ter.to_dict(); cats=meta.category.to_dict()
     assets=[t for t in px.columns if t!="ACWI"]
-    records=[]
-    # One independent monthly signal cohort; baskets held static for each horizon.
+    records=[]; portfolio_events=[]; asset_events=[]
     for strategy in ("MOMENTUM","CONTRARIAN","DYNAMIC","DYNAMIC PLUS"):
       for n in (5,10,15):
        for weighting in ("equal","inverse_vol"):
@@ -75,91 +120,101 @@ def main():
               w[cash[0]]=w.get(cash[0],0)+.5
           fam_weights={}
           for t,v in w.items():
-            fam=cats.get(t,"unclassified")
-            fam_weights[fam]=fam_weights.get(fam,0)+v
+            fam=cats.get(t,"unclassified"); fam_weights[fam]=fam_weights.get(fam,0)+v
           family=max(fam_weights,key=fam_weights.get) if fam_weights and max(fam_weights.values())>=.6 else "mixed"
-          for h in range(1,37):
+          basket_path={}
+          for h in range(1,MAX_HORIZON+1):
             j=i+h
             if j>=len(px.index): break
-            exit_date=px.index[j]
-            valid=[(t,v) for t,v in w.items() if pd.notna(px.at[entry,t]) and pd.notna(px.at[exit_date,t]) and px.at[entry,t]>0]
+            date=px.index[j]
+            valid=[(t,v) for t,v in w.items() if pd.notna(px.at[entry,t]) and pd.notna(px.at[date,t]) and px.at[entry,t]>0]
             invested=sum(v for _,v in valid)
-            if invested<=0 or pd.isna(px.at[exit_date,"ACWI"]): continue
-            basket=sum(v*((px.at[exit_date,t]/px.at[entry,t])*(1-float(ter.get(t,.002) or .002))**(h/12)-1) for t,v in valid)/invested-COST_BPS/10000
-            bench=px.at[exit_date,"ACWI"]/px.at[entry,"ACWI"]-1
+            if invested<=0 or pd.isna(px.at[date,"ACWI"]): continue
+            basket=sum(v*((px.at[date,t]/px.at[entry,t])*(1-float(ter.get(t,.002) or .002))**(h/12)-1) for t,v in valid)/invested-COST_BPS/10000
+            bench=px.at[date,"ACWI"]/px.at[entry,"ACWI"]-1
+            basket_path[h]=1+basket
             records.append({"strategy":strategy,"top_n":n,"weighting":weighting,"family":family,
               "holding_months":h,"signal_date":signal.date().isoformat(),"entry_date":entry.date().isoformat(),
-              "exit_date":exit_date.date().isoformat(),"basket_return":basket,"acwi_return":bench,
+              "exit_date":date.date().isoformat(),"basket_return":basket,"acwi_return":bench,
               "excess_return":basket-bench})
+          portfolio_events.append({"strategy":strategy,"top_n":n,"weighting":weighting,"family":family,
+             "signal_date":signal.date().isoformat(),"entry_date":entry.date().isoformat(),
+             **recovery_event(basket_path)})
+          for t,weight in w.items():
+            if t not in px or pd.isna(px.at[entry,t]) or px.at[entry,t]<=0: continue
+            path={}; annual_ter=float(ter.get(t,.002) or .002)
+            for h in range(1,MAX_HORIZON+1):
+              j=i+h
+              if j>=len(px.index): break
+              pval=px.at[px.index[j],t]
+              if pd.notna(pval): path[h]=(pval/px.at[entry,t])*(1-annual_ter)**(h/12)
+            asset_events.append({"strategy":strategy,"top_n":n,"weighting":weighting,
+              "ticker":t,"name":meta.at[t,"name"] if "name" in meta.columns else t,
+              "category":cats.get(t,"unclassified"),"weight_at_entry":weight,
+              "signal_date":signal.date().isoformat(),"entry_date":entry.date().isoformat(),
+              **recovery_event(path)})
     d=pd.DataFrame(records)
     if d.empty: raise RuntimeError("No valid decay cohorts")
     keys=["strategy","top_n","weighting","family","holding_months"]
-    summary=d.groupby(keys).agg(observations=("excess_return","size"),mean_return=("basket_return","mean"),
-      median_return=("basket_return","median"),mean_excess_vs_acwi=("excess_return","mean"),
-      median_excess_vs_acwi=("excess_return","median"),
+    summary=d.groupby(keys).agg(observations=("basket_return","size"),
+      mean_return=("basket_return","mean"),median_return=("basket_return","median"),
+      positive_return_rate=("basket_return",lambda x:(x>0).mean()),
+      mean_excess_vs_acwi=("excess_return","mean"),
       positive_excess_rate=("excess_return",lambda x:(x>0).mean())).reset_index()
-    # Event definition: a cohort first outperforms ACWI, then its cumulative excess falls back to <=0.
-    # No event by month 36 is right-censored, not assigned an artificial decay time.
-    cohort_keys=["strategy","top_n","weighting","family","signal_date","entry_date"]
-    events=[]
-    for key,g in d.groupby(cohort_keys):
-        g=g.sort_values("holding_months")
-        positive=g[g.excess_return>0]
-        first_pos=int(positive.holding_months.min()) if len(positive) else None
-        crossed=None
-        if first_pos is not None:
-            after=g[g.holding_months>first_pos]
-            lost=after[after.excess_return<=0]
-            if len(lost): crossed=int(lost.holding_months.min())
-        max_h=int(g.holding_months.max())
-        status=("decayed" if crossed is not None else "never_outperformed" if first_pos is None and max_h>=36
-                else "still_outperforming_at_36m" if first_pos is not None and max_h>=36
-                else "insufficient_followup")
-        events.append(dict(zip(cohort_keys,key),first_positive_month=first_pos,decay_month=crossed,
-                            observed_horizon=max_h,status=status))
-    ev=pd.DataFrame(events)
-    decayed=ev[ev.status=="decayed"]
-    event_summary=decayed.groupby(["strategy","top_n","weighting","family"]).decay_month.agg(
-      decayed_cohorts="count",minimum_decay_month="min",maximum_decay_month="max",
-      mean_decay_month="mean",median_decay_month="median").reset_index()
-    status=ev.groupby(["strategy","top_n","weighting","family","status"]).size().rename("cohorts").reset_index()
+    ev=pd.DataFrame(portfolio_events); aev=pd.DataFrame(asset_events)
+    ekeys=["strategy","top_n","weighting","family"]
+    decayed=ev[ev.status=="decayed_50pct"]
+    es=decayed.groupby(ekeys).agg(events=("status","size"),
+      min_months_from_trough=("months_trough_to_decay","min"),
+      max_months_from_trough=("months_trough_to_decay","max"),
+      mean_months_from_trough=("months_trough_to_decay","mean"),
+      median_months_from_trough=("months_trough_to_decay","median"),
+      mean_months_peak_to_decay=("months_peak_to_decay","mean")).reset_index()
+    status=ev.groupby(ekeys+["status"]).size().rename("cohorts").reset_index()
+    aset=aev.groupby(["strategy","category","status"]).agg(
+      observations=("ticker","size"),unique_etfs=("ticker","nunique"),
+      mean_drawdown=("drawdown_pct","mean"),
+      mean_months_trough_to_recovery50=("months_trough_to_recovery50","mean"),
+      mean_months_trough_to_decay=("months_trough_to_decay","mean"),
+      median_months_trough_to_decay=("months_trough_to_decay","median")).reset_index()
     OUT.mkdir(exist_ok=True)
-    summary.to_csv(OUT/"decay.csv",index=False)
-    d.to_csv(OUT/"decay_cohorts.csv",index=False)
-    ev.to_csv(OUT/"decay_events.csv",index=False)
-    event_summary.to_csv(OUT/"decay_event_summary.csv",index=False)
-    status.to_csv(OUT/"decay_status.csv",index=False)
+    summary.to_csv(OUT/"decay.csv",index=False); d.to_csv(OUT/"decay_cohorts.csv",index=False)
+    ev.to_csv(OUT/"decay_events.csv",index=False); es.to_csv(OUT/"decay_event_summary.csv",index=False)
+    status.to_csv(OUT/"decay_status.csv",index=False); aev.to_csv(OUT/"decay_asset_events.csv",index=False)
+    aset.to_csv(OUT/"decay_asset_summary.csv",index=False)
     coverage=[]
     for r in u.itertuples(index=False):
-        t=r.ticker
-        series=px[t].dropna() if t in px else pd.Series(dtype=float)
-        coverage.append({"ticker":t,"name":r.name,"category":r.category,"product_type":r.product_type,
-                         "first_price":str(series.index.min().date()) if len(series) else "",
-                         "last_price":str(series.index.max().date()) if len(series) else "",
-                         "monthly_observations":len(series),"eligible_36m":bool(len(series)>=49)})
+      t=r.ticker; ser=px[t].dropna() if t in px else pd.Series(dtype=float)
+      coverage.append({"ticker":t,"name":r.name,"category":r.category,"product_type":r.product_type,
+        "first_price":str(ser.index.min().date()) if len(ser) else "",
+        "last_price":str(ser.index.max().date()) if len(ser) else "",
+        "monthly_observations":len(ser),"eligible_36m":bool(len(ser)>=49)})
     pd.DataFrame(coverage).to_csv(OUT/"coverage.csv",index=False)
-    ucounts=u.groupby(["product_type","category"]).size().reset_index(name="instruments")
-    report=["# DCR — signal decay vs ACWI","",
-      f"Data through {px.index[-1].date()}. Instruments in source universe: {len(u)-1} plus ACWI.",
-      f"Price columns returned: {len(px.columns)-1}; failed/empty batches included tickers: {len(failed)} (see coverage.csv for actual symbol-level coverage).",
-      "## Meaning of decay",
-      "A monthly signal cohort is bought at the next monthly close. Its basket is held static and compared with ACWI over cumulative horizons 1–36 months.",
-      "Decay month = first month AFTER the cohort has achieved positive cumulative excess return vs ACWI when that excess returns to zero or below.",
-      "The event is only counted when a positive phase and a subsequent crossing are both observed. Cohorts with no crossing are right-censored; never-outperforming and insufficient-follow-up cases are reported separately.",
-      "Returns include estimated TER and 10 bps entry cost. Cohorts overlap, so observations are dependent; these are descriptive historical statistics, not independent trials.",
-      "Current constituents introduce survivorship/selection bias; Yahoo history start dates vary. Read coverage.csv before interpreting the sample.",
-      "## Universe by product and family","","| Product | Family | Instruments |","|---|---|---:|"]
-    for r in ucounts.itertuples(index=False): report.append(f"| {r.product_type} | {r.category} | {r.instruments} |")
-    report += ["","## Decay time (only cohorts with an observed decay event)","","| Strategy | Top N | Weight | Family | Events | Min months | Max months | Mean months | Median months |",
-      "|---|---:|---|---|---:|---:|---:|---:|---:|"]
-    for r in event_summary.itertuples(index=False):
-        report.append(f"| {r.strategy} | {r.top_n} | {r.weighting} | {r.family} | {r.decayed_cohorts} | {r.minimum_decay_month} | {r.maximum_decay_month} | {r.mean_decay_month:.1f} | {r.median_decay_month:.1f} |")
-    report += ["","## Cohort status counts","","| Strategy | Top N | Weight | Family | Status | Cohorts |","|---|---:|---|---|---|---:|"]
+    uc=u.groupby(["product_type","category"]).size().reset_index(name="instruments")
+    report=["# DCR — recupero e decadimento assoluto degli ETF","",
+      f"Prezzi fino al {px.index[-1].date()}; universo sorgente {len(u)-1} strumenti più ACWI.",
+      f"Prezzi disponibili {len(px.columns)-1}; simboli in batch falliti/vuoti {len(failed)}. Copertura per simbolo in coverage.csv.",
+      "## Regola primaria: prezzo adjusted, non confronto con ACWI",
+      "Il riferimento è il prezzo adjusted all'ingresso (wealth=1). Il recupero parte dal minimo successivo.",
+      "La conferma del recupero del 50% della perdita è il livello a metà tra ingresso e minimo: esempio 100 -> 40 -> 70. Il recupero parte da 40, 70 è solo la conferma.",
+      "Dopo il minimo si misura il massimo raggiunto. Il decadimento scatta quando restituisce il 50% del guadagno tra minimo e massimo: minimo 40, massimo 120, soglia 80.",
+      "Sono misurati separatamente minimo-conferma, minimo-massimo, massimo-decadimento e ingresso-decadimento. Stati senza conferma o senza decadimento sono censurati, non forzati.",
+      "La regola è applicata ai singoli ETF selezionati e ai panieri statici delle coorti mensili. ACWI resta confronto secondario.",
+      "Prezzi Yahoo auto_adjust=True; TER stimato dedotto nel tempo; costo di ingresso panieri 10 bps; dati mensili a fine mese.",
+      "Le coorti si sovrappongono e non sono indipendenti. L'universo corrente comporta survivorship/selection bias; verificare coverage.csv.",
+      "## Universo per prodotto e categoria","","| Prodotto | Categoria | Strumenti |","|---|---|---:|"]
+    for r in uc.itertuples(index=False): report.append(f"| {r.product_type} | {r.category} | {r.instruments} |")
+    report += ["","## Tempi di decadimento panieri","","| Strategia | Top N | Peso | Famiglia | Eventi | Min | Max | Media dal minimo | Mediana | Media picco-decadimento |","|---|---:|---|---|---:|---:|---:|---:|---:|---:|"]
+    for r in es.itertuples(index=False):
+      report.append(f"| {r.strategy} | {r.top_n} | {r.weighting} | {r.family} | {r.events} | {r.min_months_from_trough} | {r.max_months_from_trough} | {r.mean_months_from_trough:.1f} | {r.median_months_from_trough:.1f} | {r.mean_months_peak_to_decay:.1f} |")
+    report += ["","## Stato panieri","","| Strategia | Top N | Peso | Famiglia | Stato | Coorti |","|---|---:|---|---|---|---:|"]
     for r in status.itertuples(index=False): report.append(f"| {r.strategy} | {r.top_n} | {r.weighting} | {r.family} | {r.status} | {r.cohorts} |")
-    report += ["","## Mean excess return by holding horizon","","| Strategy | Top N | Weight | Family | Months | Cohorts | Mean excess vs ACWI | Positive excess rate |","|---|---:|---|---|---:|---:|---:|---:|"]
+    report += ["","## Rendimento assoluto per orizzonte","","| Strategia | Top N | Peso | Famiglia | Mesi | Coorti | Rendimento medio | Positivi | Extra vs ACWI |","|---|---:|---|---|---:|---:|---:|---:|---:|"]
     for r in summary.itertuples(index=False):
-        report.append(f"| {r.strategy} | {r.top_n} | {r.weighting} | {r.family} | {r.holding_months} | {r.observations} | {r.mean_excess_vs_acwi:.1%} | {r.positive_excess_rate:.1%} |")
+      report.append(f"| {r.strategy} | {r.top_n} | {r.weighting} | {r.family} | {r.holding_months} | {r.observations} | {r.mean_return:.1%} | {r.positive_return_rate:.1%} | {r.mean_excess_vs_acwi:.1%} |")
+    report += ["","## Singoli ETF","Dettaglio: decay_asset_events.csv; sintesi per strategia/categoria/stato: decay_asset_summary.csv."]
     (OUT/"decay_report.md").write_text("\n".join(report)+"\n",encoding="utf-8")
-    print(f"Decay complete: {len(u)-1} instruments in universe; {len(d)} cohort-horizon observations; {len(ev)} cohorts; {len(decayed)} observed decay events; data through {px.index[-1].date()}")
+    print(f"DCR decay: {len(u)-1} strumenti; {len(d)} osservazioni coorte-orizzonte; {len(ev)} coorti; {len(aev)} eventi ETF; {len(decayed)} decadimenti paniere. Dati fino al {px.index[-1].date()}")
 
-if __name__=="__main__": main()
+if __name__=="__main__":
+    main()
