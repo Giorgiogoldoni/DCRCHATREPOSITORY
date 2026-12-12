@@ -97,6 +97,7 @@ def dcr_group(category, name):
     if "commodity" in c or any(x in n for x in ["gold","silver","copper","oil","crude","natural gas","uranium","wheat","commodity","platinum"]): return "commodities"
     if "bond" in c: return "bonds"
     if "monetary" in c: return "monetary"
+    if "factor" in c or any(x in n for x in ["momentum","value","quality","minimum volatility","dividend","multifactor"]): return "factor"
     if "thematic" in c or "theme" in c:
         if any(x in n for x in ["artificial intelligence","robot","automation"]): return "thematic_ai_robotics"
         if any(x in n for x in ["semiconductor","chip"]): return "thematic_semiconductors"
@@ -107,17 +108,22 @@ def dcr_group(category, name):
         if any(x in n for x in ["defence","defense","aerospace"]): return "thematic_defence_aerospace"
         if any(x in n for x in ["electric vehicle","battery","lithium"]): return "thematic_electric_mobility"
         return "thematic_other"
-    if "geographic" in c or any(x in c for x in ["china","india","japan","europe","usa","emerging"]):
+    # Broad global equity and world factor indices must not be swept into geography
+    # merely because their names contain MSCI or FTSE.
+    if any(x in n for x in ["msci world","ftse all-world","ftse all world","msci acwi","global equity","all country world"]):
+        return "global_equity"
+    # Distinguish country/region ETFs from sector funds despite broad source labels.
+    if any(x in n for x in ["china","india","japan","nikkei","europe","euro stoxx","stoxx 600","s&p 500","nasdaq 100","russell 2000","msci usa","united states","emerging markets","msci em"]):
         if "china" in n: return "geographic_china"
         if "india" in n: return "geographic_india"
         if "japan" in n or "nikkei" in n: return "geographic_japan"
         if "europe" in n or "euro stoxx" in n or "stoxx 600" in n: return "geographic_europe"
-        if any(x in n for x in ["usa","u.s.","s&p 500","nasdaq","russell 2000","msci usa"]): return "geographic_usa"
-        if any(x in n for x in ["emerging markets","em markets","msci em"]): return "geographic_emerging_markets"
+        if any(x in n for x in ["usa","u.s.","s&p 500","nasdaq 100","russell 2000","msci usa","united states"]): return "geographic_usa"
+        if any(x in n for x in ["emerging markets","msci em"]): return "geographic_emerging_markets"
         return "geographic_other"
-    if "factor" in c or any(x in n for x in ["momentum","value","quality","minimum volatility","dividend","multifactor"]): return "factor"
     if any(x in n for x in ["technology","financial","healthcare","health care","energy","industrial","consumer","utilities","real estate","materials","communication services"]): return "sector"
-    if c in ("global","equity_global_sector","benchmark") or any(x in n for x in ["world","all-world","global equity","msci acwi"]): return "global_equity"
+    if c=="geographic": return "geographic_other"
+    if c in ("global","equity_global_sector","benchmark"): return "global_equity"
     return "equity_other"
 
 def main():
