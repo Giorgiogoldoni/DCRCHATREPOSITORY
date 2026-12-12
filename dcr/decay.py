@@ -35,6 +35,21 @@ def download_monthly(tickers):
     px=pd.concat(frames,axis=1)
     px=px.loc[:,~px.columns.duplicated()].sort_index().resample("ME").last().dropna(axis=1,how="all")
     px=px[px.index.to_period("M")<pd.Timestamp.today().to_period("M")]
+    if "ACWI" not in px.columns:
+        try:
+            bench=yf.download("ACWI",start="2005-01-01",auto_adjust=True,progress=False,threads=False,timeout=45)
+            if bench is not None and not bench.empty:
+                if isinstance(bench.columns,pd.MultiIndex):
+                    b=bench["Close"] if "Close" in bench.columns.get_level_values(0) else None
+                    if isinstance(b,pd.DataFrame): b=b.iloc[:,0]
+                else:
+                    b=bench["Close"] if "Close" in bench.columns else None
+                if b is not None:
+                    b=b.resample("ME").last()
+                    px["ACWI"]=b.reindex(px.index)
+                    print("ACWI benchmark recovered with a dedicated single-symbol download.",flush=True)
+        except Exception as e:
+            print(f"Dedicated ACWI retry failed: {type(e).__name__}: {e}",flush=True)
     return px,sorted(set(failed))
 
 def recovery_event(path):
