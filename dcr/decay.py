@@ -105,9 +105,11 @@ def recovery_event(path):
     return out
 
 
-def dcr_group(category, name):
+def dcr_group(category, name, asset_class=''):
     """Mutually exclusive groups; do not mix leveraged products or commodities with cash equities."""
-    c=str(category or "").lower(); n=str(name or "").lower()
+    c=str(category or "").lower(); n=str(name or "").lower(); asset=str(asset_class or "").lower()
+    if asset=="commodity" and ("lever" in c or "short" in c): return "commodities_leveraged"
+    if asset=="commodity": return "commodities"
     if "commodity" in c and "lever" in c: return "commodities_leveraged"
     if "leveraged_short" in c or "short" in c or "inverse" in n or " bear " in n: return "leveraged_short"
     if "leveraged_long" in c or ("lever" in c and "short" not in c): return "leveraged_long"
@@ -207,7 +209,8 @@ def main():
       if t not in meta.index: continue
       category=str(meta.at[t,"category"]) if "category" in meta.columns else "unclassified"
       name=str(meta.at[t,"name"]) if "name" in meta.columns else t
-      group=dcr_group(category,name)
+      asset_class=str(meta.at[t,"asset_class"]) if "asset_class" in meta.columns else ""
+      group=dcr_group(category,name,asset_class)
       for i in range(13,len(px.index)-1):
         entry=px.index[i]
         if pd.isna(px.at[entry,t]) or px.at[entry,t]<=0: continue
@@ -217,7 +220,7 @@ def main():
           if j>=len(px.index): break
           pval=px.at[px.index[j],t]
           if pd.notna(pval): path[h]=pval/px.at[entry,t]
-        asset_events.append({"ticker":t,"name":name,"category":category,"dcr_group":group,
+        asset_events.append({"ticker":t,"name":name,"category":category,"asset_class":asset_class,"dcr_group":group,
           "entry_date":entry.date().isoformat(),**recovery_event(path)})
     d=pd.DataFrame(records)
     if d.empty: raise RuntimeError("No valid decay cohorts")
